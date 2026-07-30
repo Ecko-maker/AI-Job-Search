@@ -1,0 +1,83 @@
+/* frontend/styles/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background:   0 0% 100%;
+    --foreground:   222.2 84% 4.9%;
+    --card:         0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover:      0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary:      239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary:    210 40% 96%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted:        210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent:       210 40% 96%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive:  0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border:       214.3 31.8% 91.4%;
+    --input:        214.3 31.8% 91.4%;
+    --ring:         239 84% 67%;
+    --radius:       0.75rem;
+    --font-inter:   'Inter', system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* ── Score ring ────────────────────────────────────────────── */
+  .score-ring {
+    @apply flex items-center justify-center rounded-full font-bold border-4;
+    width: 80px; height: 80px; font-size: 1.5rem;
+  }
+  .score-ring-lg {
+    @apply flex items-center justify-center rounded-full font-bold border-[6px];
+    width: 110px; height: 110px; font-size: 2rem;
+  }
+
+  /* ── Tier badges ───────────────────────────────────────────── */
+  .tier-badge-free    { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700 border border-green-200; }
+  .tier-badge-premium { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200; }
+  .tier-badge-own-key { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200; }
+
+  /* ── Card styles ───────────────────────────────────────────── */
+  .feature-card {
+    @apply bg-white border border-border rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  /* ── Skill tag ─────────────────────────────────────────────── */
+  .skill-tag         { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 mr-1 mb-1; }
+  .skill-tag-matched { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 mr-1 mb-1; }
+  .skill-tag-missing { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 mr-1 mb-1; }
+
+  /* ── Streaming text ────────────────────────────────────────── */
+  .streaming-cursor::after {
+    content: "▋";
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
