@@ -5,9 +5,7 @@
 # ─────────────────────────────────────────────────────────────
 
 from __future__ import annotations
-import os
 from functools import lru_cache
-from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -27,6 +25,10 @@ class Settings(BaseSettings):
     API_PREFIX:      str  = "/api/v1"
 
     # ── Security ──────────────────────────────────────────────
+    # NOTE: this default is for local dev only. It signs every JWT this
+    # app issues — anyone who knows it can forge tokens for any user.
+    # Startup refuses to run in production without a real SECRET_KEY
+    # (see is_using_default_secret_key / main.py's lifespan check).
     SECRET_KEY:      str  = "change-this-secret-key-in-production-min-32-chars"
     JWT_ALGORITHM:   str  = "HS256"
     JWT_EXPIRE_MINS: int  = 60 * 24 * 7    # 7 days
@@ -99,6 +101,10 @@ class Settings(BaseSettings):
     @property
     def is_development(self) -> bool:
         return self.APP_ENV == "development"
+
+    @property
+    def is_using_default_secret_key(self) -> bool:
+        return self.SECRET_KEY == Settings.model_fields["SECRET_KEY"].default
 
 
 @lru_cache

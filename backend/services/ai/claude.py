@@ -97,7 +97,7 @@ class ClaudeClient:
             match = re.search(r"[\[{].*[\]}]", raw, re.DOTALL)
             if match:
                 try:    return json.loads(match.group(0))
-                except: pass
+                except json.JSONDecodeError: pass
             return {}
 
     # ── Resume operations ─────────────────────────────────────
@@ -167,7 +167,7 @@ class ClaudeClient:
             match = re.search(r"\{.*\}", raw, re.DOTALL)
             if match:
                 try: return json.loads(match.group(0))
-                except: pass
+                except json.JSONDecodeError: pass
             return {}
 
     # ── Verify key ────────────────────────────────────────────

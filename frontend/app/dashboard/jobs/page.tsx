@@ -165,7 +165,7 @@ export default function JobsPage() {
                       return (
                         <div key={k}>
                           <div className="flex justify-between text-xs mb-1">
-                            <span className="text-slate-600">{k.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase())}</span>
+                            <span className="text-slate-600">{k.replace(/_/g," ").replace(/\b\w/g,(c:string)=>c.toUpperCase())}</span>
                             <span className="font-medium">{v.score}/{v.max}</span>
                           </div>
                           <div className="h-1.5 bg-slate-100 rounded-full">

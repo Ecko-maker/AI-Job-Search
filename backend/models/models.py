@@ -1,13 +1,20 @@
-# backend/models/resume.py
+# backend/models/models.py
+# ─────────────────────────────────────────────────────────────
+# Resume, Job, Application, Interview, and JobAlert models.
+# ─────────────────────────────────────────────────────────────
+
 from __future__ import annotations
+import enum
 import uuid
-from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Column, DateTime, Enum, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
+
 from database import Base
 
 
+# ── Resume ───────────────────────────────────────────────────
 class Resume(Base):
     __tablename__ = "resumes"
 
@@ -28,14 +35,7 @@ class Resume(Base):
     applications    = relationship("Application", back_populates="resume")
 
 
-# backend/models/job.py
-import enum
-from sqlalchemy import Column, DateTime, Enum, Float, Integer, String, Text, Boolean
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import relationship
-from sqlalchemy.sql import func
-
-
+# ── Job ──────────────────────────────────────────────────────
 class JobSource(str, enum.Enum):
     REMOTEOK        = "remoteok"
     WWR             = "weworkremotely"
@@ -69,7 +69,7 @@ class Job(Base):
     applications    = relationship("Application", back_populates="job")
 
 
-# backend/models/application.py
+# ── Application ──────────────────────────────────────────────
 class ApplicationStatus(str, enum.Enum):
     SAVED       = "saved"
     APPLIED     = "applied"
@@ -100,6 +100,7 @@ class Application(Base):
     interviews      = relationship("Interview", back_populates="application", cascade="all, delete-orphan")
 
 
+# ── Interview ────────────────────────────────────────────────
 class Interview(Base):
     __tablename__ = "interviews"
 
@@ -119,6 +120,7 @@ class Interview(Base):
     application       = relationship("Application", back_populates="interviews")
 
 
+# ── Job Alert ────────────────────────────────────────────────
 class JobAlert(Base):
     __tablename__ = "job_alerts"
 

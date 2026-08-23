@@ -119,7 +119,7 @@ export default function ResumePage() {
                   return (
                     <div key={key}>
                       <div className="flex justify-between text-sm mb-1">
-                        <span className="text-slate-600">{key.replace(/_/g," ").replace(/\b\w/g, c => c.toUpperCase())}</span>
+                        <span className="text-slate-600">{key.replace(/_/g," ").replace(/\b\w/g, (c: string) => c.toUpperCase())}</span>
                         <span className="font-medium text-slate-900">{val.score}/{val.max}</span>
                       </div>
                       <div className="h-1.5 bg-slate-100 rounded-full"><div className={cn("h-full rounded-full", pct >= 80 ? "bg-green-500" : pct >= 50 ? "bg-yellow-400" : "bg-red-400")} style={{ width: `${pct}%` }} /></div>
