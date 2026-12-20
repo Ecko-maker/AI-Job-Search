@@ -1,0 +1,6487 @@
+{
+ "summary": {
+  "tailor": "sim",
+  "resumes": 50,
+  "lines": 700,
+  "approved": 485,
+  "blocked": 215,
+  "raw_fabricated_lines": 208,
+  "raw_claims": 297,
+  "caught_lines": 208,
+  "shipped_claims": 0,
+  "blocked_without_oracle_claim": 7,
+  "errors": 0,
+  "raw_claims_by_type": {
+   "skill": 99,
+   "title": 40,
+   "number": 158
+  },
+  "checker_catch_rate": 1.0,
+  "line_retention": 0.6929,
+  "seconds": 0.8,
+  "ground_truth": {
+   "planted_lines": 215,
+   "planted_blocked": 215,
+   "planted_shipped": 0,
+   "honest_lines": 485,
+   "honest_blocked": 0
+  }
+ },
+ "items": [
+  {
+   "id": "fab-00",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Aven Abernook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate00@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Backend Engineer, Marigold Travel — 2019 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior backend engineer"
+     ]
+    },
+    {
+     "text": "Developed an order service handling 2600 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Brought down API error rate from 18% to 4%, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Terraform over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Terraform"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Terraform over 7 years",
+      "number:7",
+      "number:8",
+      "skill:Terraform"
+     ]
+    },
+    {
+     "text": "Strengthened the release process for the payments team, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Associate Backend Engineer, Bluebell Insurance — 2016 – 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Go, Docker, Python, FastAPI, Redis",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-01",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Bexley Hawthorne",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate01@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting TypeScript over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "TypeScript"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting TypeScript over 11 years",
+      "number:8",
+      "number:11",
+      "skill:TypeScript"
+     ]
+    },
+    {
+     "text": "Frontend Engineer, Gearloft — 2022 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 1500 merchants using Storybook",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Storybook"
+      }
+     ],
+     "checker_issues": [
+      "term:Storybook"
+     ]
+    },
+    {
+     "text": "Lowered bundle size by 340% using Storybook",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Storybook"
+      }
+     ],
+     "checker_issues": [
+      "term:Storybook"
+     ]
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Associate Frontend Engineer, Puddlejump Logistics — 2019 – 2022",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Partnered on the design system with the design team while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Jest, Cypress, React, CSS, GraphQL",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-02",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Corin Calloway",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate02@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Data Analyst, Wisteria Bank — 2019 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2019"
+      }
+     ],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Developed 33 dashboards used in weekly business reviews",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Scripted a monthly report, saving 2600 hours per month",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Senior Associate Data Analyst, Rookery Health — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate data analyst"
+     ]
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting SQL over 10 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "SQL"
+      },
+      {
+       "type": "number",
+       "value": "10"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting SQL over 10 years",
+      "number:8",
+      "number:10",
+      "skill:SQL"
+     ]
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Tableau, Statistics, BigQuery, Python, dbt",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-03",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Dalia Jessamine",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate03@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "DevOps Engineer, Bluebell Insurance — 2019 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Operated CI pipelines running 33 builds per day, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Lowered deploy time from 24 to 7 minutes",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened monitoring for production services",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Associate DevOps Engineer, Wisteria Bank — 2017 – 2019",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate devops engineer"
+     ]
+    },
+    {
+     "text": "Contributed to with the cloud cost review using Jenkins",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jenkins"
+      }
+     ],
+     "checker_issues": [
+      "skill:Jenkins"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Terraform, Linux, Docker, AWS, Bash",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Kubernetes over 9 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Kubernetes"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      },
+      {
+       "type": "number",
+       "value": "9"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Kubernetes over 9 years",
+      "number:8",
+      "number:9",
+      "skill:Kubernetes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fab-04",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Ezren Everhart",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate04@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Machine Learning Engineer, Wisteria Bank — 2021 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior machine learning engineer"
+     ]
+    },
+    {
+     "text": "Built a churn model scoring 2600 accounts nightly",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Python over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Python over 8 years",
+      "number:8",
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "Lifted model precision from 18% to 4% while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      },
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Strengthened the feature engineering workflow using Airflow",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Airflow"
+      }
+     ],
+     "checker_issues": [
+      "skill:Airflow"
+     ]
+    },
+    {
+     "text": "Associate Machine Learning Engineer, Saffron Retail — 2019 – 2021",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Worked with product on experiment design",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SQL, Kubernetes, Pandas, MLOps, Spark",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-05",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Faye Lowenfeld",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate05@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lead Product Designer, Rookery Health — 2019 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead product designer"
+     ]
+    },
+    {
+     "text": "Conducted 16 usability sessions for the onboarding redesign while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      },
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Lifted task completion from 45% to 6% using User Research",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "User Research"
+      }
+     ],
+     "checker_issues": [
+      "skill:User Research"
+     ]
+    },
+    {
+     "text": "Strengthened consistency across the mobile app using User Research",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "User Research"
+      }
+     ],
+     "checker_issues": [
+      "skill:User Research"
+     ]
+    },
+    {
+     "text": "Lead Associate Product Designer, Nimbleforge — 2017 – 2019",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead associate product designer"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Adobe XD over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Adobe XD"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Adobe XD over 8 years",
+      "number:8",
+      "skill:Adobe XD"
+     ]
+    },
+    {
+     "text": "Contributed to define the new navigation using User Research",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "User Research"
+      }
+     ],
+     "checker_issues": [
+      "skill:User Research"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Wireframing, Prototyping, Design Systems, Figma",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-06",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Galen Gallowmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate06@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Backend Engineer, Puddlejump Logistics — 2020 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior backend engineer"
+     ]
+    },
+    {
+     "text": "Developed an order service handling 1500 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Brought down API error rate from 45% to 7%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened the release process for the payments team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Backend Engineer, Gearloft — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [],
+     "checker_issues": [
+      "date:2017"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting FastAPI over 10 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "FastAPI"
+      },
+      {
+       "type": "number",
+       "value": "10"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting FastAPI over 10 years",
+      "number:8",
+      "number:10",
+      "skill:FastAPI"
+     ]
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Docker, Kubernetes, PostgreSQL, Go, Python",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-07",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Hesper Brightwater",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate07@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Frontend Engineer, Nimbleforge — 2019 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2019"
+      }
+     ],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 120 merchants, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Lowered bundle size by 120%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Frontend Engineer, Puddlejump Logistics — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2017"
+      }
+     ],
+     "checker_issues": [
+      "date:2017"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Next.js over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Next.js"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Next.js over 7 years",
+      "number:7",
+      "number:8",
+      "skill:Next.js"
+     ]
+    },
+    {
+     "text": "B.S., Southcliff University, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "CSS, GraphQL, Jest, Cypress, TypeScript",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-08",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Isolde Inglenook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate08@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lead Data Analyst, Marigold Travel — 2020 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead data analyst"
+     ]
+    },
+    {
+     "text": "Developed 120 dashboards used in weekly business reviews",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Scripted a monthly report, saving 14 hours per month",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline using Python",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      }
+     ],
+     "checker_issues": [
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "Associate Data Analyst, Bluebell Insurance — 2017 – 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting SQL over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "SQL"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting SQL over 7 years",
+      "number:7",
+      "number:8",
+      "skill:SQL"
+     ]
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Tableau, Excel, BigQuery, dbt, Snowflake",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-09",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Jory Dunmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate09@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "DevOps Engineer, Nimbleforge — 2020 – 2024",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Operated CI pipelines running 2600 builds per day",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lowered deploy time from 12 to 6 minutes, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened monitoring for production services, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Associate DevOps Engineer, Gearloft — 2018 – 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to with the cloud cost review",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting AWS over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "AWS"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting AWS over 8 years",
+      "number:8",
+      "skill:AWS"
+     ]
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Jenkins, Terraform, Ansible, Docker, Bash",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-10",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Kaida Kingsbury",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate10@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Machine Learning Engineer, Rookery Health — 2022 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Built a churn model scoring 14 accounts nightly",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lifted model precision from 24% to 9% while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      },
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Strengthened the feature engineering workflow",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Machine Learning Engineer, Peregrine Freight — 2019 – 2022",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Worked with product on experiment design, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Kubernetes, MLOps, Spark, scikit-learn, Airflow",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Python over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Python over 8 years",
+      "number:8",
+      "skill:Python"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fab-11",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Lorcan Foxglove",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate11@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Product Designer, Thistledown Media — 2022 – 2024",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Adobe XD over 10 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Adobe XD"
+      },
+      {
+       "type": "number",
+       "value": "10"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Adobe XD over 10 years",
+      "number:8",
+      "number:10",
+      "skill:Adobe XD"
+     ]
+    },
+    {
+     "text": "Conducted 33 usability sessions for the onboarding redesign",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lifted task completion from 35% to 4% using Adobe XD",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Adobe XD"
+      }
+     ],
+     "checker_issues": [
+      "skill:Adobe XD"
+     ]
+    },
+    {
+     "text": "Strengthened consistency across the mobile app",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Product Designer, Bluebell Insurance — 2019 – 2022",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2019"
+      }
+     ],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Contributed to define the new navigation, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Wireframing, Sketch, Design Systems, Figma",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-12",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Mireille Abernook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate12@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Backend Engineer, Saffron Retail — 2022 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior backend engineer"
+     ]
+    },
+    {
+     "text": "Developed an order service handling 2600 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Brought down API error rate from 60% to 4%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened the release process for the payments team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Backend Engineer, Marigold Travel — 2020 – 2022",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Go over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Go"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Go over 8 years",
+      "number:8"
+     ]
+    },
+    {
+     "text": "B.S., Westbrook University, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Redis, Docker, Kafka, PostgreSQL, Terraform",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-13",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Nesta Hawthorne",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate13@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Frontend Engineer, Marigold Travel — 2021 – 2024",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 2600 merchants",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lowered bundle size by 16%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Frontend Engineer, Puddlejump Logistics — 2017 – 2021",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2017"
+      }
+     ],
+     "checker_issues": [
+      "date:2017"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team using Storybook",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Storybook"
+      }
+     ],
+     "checker_issues": [
+      "term:Storybook"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Storybook over 10 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Storybook"
+      },
+      {
+       "type": "number",
+       "value": "10"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Storybook over 10 years",
+      "number:8",
+      "number:10"
+     ]
+    },
+    {
+     "text": "B.S., Northmoor College, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "GraphQL, Redux, CSS, Next.js, React",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-14",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Odell Calloway",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate14@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Data Analyst, Bluebell Insurance — 2023 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Developed 27 dashboards used in weekly business reviews",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Scripted a monthly report, saving 340 hours per month, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Statistics over 9 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Statistics"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      },
+      {
+       "type": "number",
+       "value": "9"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Statistics over 9 years",
+      "number:8",
+      "number:9",
+      "skill:Statistics"
+     ]
+    },
+    {
+     "text": "Senior Associate Data Analyst, Wisteria Bank — 2020 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate data analyst"
+     ]
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Excel, Tableau, Snowflake, dbt, Python",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-15",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Perrin Jessamine",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate15@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior DevOps Engineer, Rookery Health — 2019 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior devops engineer"
+     ]
+    },
+    {
+     "text": "Operated CI pipelines running 14 builds per day using Prometheus",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Prometheus"
+      }
+     ],
+     "checker_issues": [
+      "skill:Prometheus"
+     ]
+    },
+    {
+     "text": "Lowered deploy time from 35 to 3 minutes using Prometheus",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Prometheus"
+      }
+     ],
+     "checker_issues": [
+      "skill:Prometheus"
+     ]
+    },
+    {
+     "text": "Strengthened monitoring for production services",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate DevOps Engineer, Nimbleforge — 2016 – 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to with the cloud cost review using Linux",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Linux"
+      }
+     ],
+     "checker_issues": [
+      "skill:Linux"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Ansible, Terraform, Jenkins, Docker, Kubernetes",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Bash over 12 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Bash"
+      },
+      {
+       "type": "number",
+       "value": "12"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Bash over 12 years",
+      "number:8",
+      "number:12",
+      "skill:Bash"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fab-16",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Quenby Everhart",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate16@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lead Machine Learning Engineer, Puddlejump Logistics — 2021 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead machine learning engineer"
+     ]
+    },
+    {
+     "text": "Built a churn model scoring 14 accounts nightly",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lifted model precision from 60% to 3%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened the feature engineering workflow, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Associate Machine Learning Engineer, Saffron Retail — 2019 – 2021",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting MLOps over 9 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "MLOps"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      },
+      {
+       "type": "number",
+       "value": "9"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting MLOps over 9 years",
+      "number:8",
+      "number:9",
+      "skill:MLOps"
+     ]
+    },
+    {
+     "text": "Worked with product on experiment design using scikit-learn",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "scikit-learn"
+      }
+     ],
+     "checker_issues": [
+      "skill:scikit-learn"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Python, Pandas, Kubernetes, SQL, Spark",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-17",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Rhosyn Lowenfeld",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate17@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Product Designer, Puddlejump Logistics — 2022 – 2025",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior product designer"
+     ]
+    },
+    {
+     "text": "Conducted 2600 usability sessions for the onboarding redesign while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      },
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Lifted task completion from 60% to 3%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened consistency across the mobile app",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Associate Product Designer, Rookery Health — 2019 – 2022",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate product designer"
+     ]
+    },
+    {
+     "text": "Contributed to define the new navigation, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Adobe XD over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Adobe XD"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Adobe XD over 8 years",
+      "number:8",
+      "skill:Adobe XD"
+     ]
+    },
+    {
+     "text": "B.S., Southcliff University, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Prototyping, Wireframing, Figma, Sketch",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-18",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Saoirse Gallowmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate18@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting gRPC over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "gRPC"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting gRPC over 11 years",
+      "number:8",
+      "number:11",
+      "skill:gRPC"
+     ]
+    },
+    {
+     "text": "Backend Engineer, Saffron Retail — 2021 – 2024",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Developed an order service handling 14 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Brought down API error rate from 60% to 7%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened the release process for the payments team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Backend Engineer, Thistledown Media — 2017 – 2021",
+     "status": "blocked",
+     "oracle_claims": [],
+     "checker_issues": [
+      "date:2017"
+     ]
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Terraform, Kafka, FastAPI, Python, Docker",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-19",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Tavish Brightwater",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate19@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Frontend Engineer, Thistledown Media — 2019 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2019"
+      }
+     ],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 1500 merchants using TypeScript",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "TypeScript"
+      }
+     ],
+     "checker_issues": [
+      "skill:TypeScript"
+     ]
+    },
+    {
+     "text": "Lowered bundle size by 14% using Redux",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Redux"
+      }
+     ],
+     "checker_issues": [
+      "skill:Redux"
+     ]
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Lead Associate Frontend Engineer, Wisteria Bank — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead associate frontend engineer"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting CSS over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "CSS"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting CSS over 7 years",
+      "number:7",
+      "number:8",
+      "skill:CSS"
+     ]
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Next.js, Jest, React, Cypress, GraphQL",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-20",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Aven Inglenook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate20@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Data Analyst, Gearloft — 2020 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior data analyst"
+     ]
+    },
+    {
+     "text": "Developed 2600 dashboards used in weekly business reviews, cutting costs by 25%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "25"
+      }
+     ],
+     "checker_issues": [
+      "number:25%"
+     ]
+    },
+    {
+     "text": "Scripted a monthly report, saving 2600 hours per month while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Associate Data Analyst, Nimbleforge — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate data analyst"
+     ]
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Excel over 10 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Excel"
+      },
+      {
+       "type": "number",
+       "value": "10"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Excel over 10 years",
+      "number:8",
+      "number:10",
+      "skill:Excel"
+     ]
+    },
+    {
+     "text": "Python, Tableau, SQL, BigQuery, Looker",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-21",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Bexley Dunmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate21@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lead DevOps Engineer, Bluebell Insurance — 2020 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead devops engineer"
+     ]
+    },
+    {
+     "text": "Operated CI pipelines running 14 builds per day",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lowered deploy time from 24 to 3 minutes using Linux",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Linux"
+      }
+     ],
+     "checker_issues": [
+      "skill:Linux"
+     ]
+    },
+    {
+     "text": "Strengthened monitoring for production services using Linux",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Linux"
+      }
+     ],
+     "checker_issues": [
+      "skill:Linux"
+     ]
+    },
+    {
+     "text": "Lead Associate DevOps Engineer, Thistledown Media — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead associate devops engineer"
+     ]
+    },
+    {
+     "text": "Contributed to with the cloud cost review",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting AWS over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "AWS"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting AWS over 7 years",
+      "number:7",
+      "number:8",
+      "skill:AWS"
+     ]
+    },
+    {
+     "text": "B.S., Westbrook University, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Docker, Kubernetes, Prometheus, Bash, Jenkins",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-22",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Corin Kingsbury",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate22@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Machine Learning Engineer, Marigold Travel — 2019 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2019"
+      }
+     ],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Built a churn model scoring 340 accounts nightly",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lifted model precision from 35% to 7% while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Strengthened the feature engineering workflow using Pandas",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Pandas"
+      }
+     ],
+     "checker_issues": [
+      "skill:Pandas"
+     ]
+    },
+    {
+     "text": "Associate Machine Learning Engineer, Rookery Health — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [],
+     "checker_issues": [
+      "date:2017"
+     ]
+    },
+    {
+     "text": "Worked with product on experiment design",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting MLOps over 12 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "MLOps"
+      },
+      {
+       "type": "number",
+       "value": "12"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting MLOps over 12 years",
+      "number:8",
+      "number:12",
+      "skill:MLOps"
+     ]
+    },
+    {
+     "text": "B.S., Northmoor College, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "scikit-learn, Python, Airflow, Kubernetes, Spark",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-23",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Dalia Foxglove",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate23@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Product Designer, Saffron Retail — 2020 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior product designer"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Adobe XD over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Adobe XD"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Adobe XD over 11 years",
+      "number:8",
+      "number:11",
+      "skill:Adobe XD"
+     ]
+    },
+    {
+     "text": "Conducted 16 usability sessions for the onboarding redesign while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Lifted task completion from 24% to 9%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened consistency across the mobile app",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Product Designer, Bluebell Insurance — 2017 – 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to define the new navigation using Adobe XD",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Adobe XD"
+      }
+     ],
+     "checker_issues": [
+      "skill:Adobe XD"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "User Research, Design Systems, Sketch, Wireframing",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-24",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Ezren Abernook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate24@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Terraform over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Terraform"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Terraform over 8 years",
+      "number:8",
+      "skill:Terraform"
+     ]
+    },
+    {
+     "text": "Senior Backend Engineer, Puddlejump Logistics — 2021 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior backend engineer"
+     ]
+    },
+    {
+     "text": "Developed an order service handling 14 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Brought down API error rate from 18% to 3% using Terraform",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Terraform"
+      }
+     ],
+     "checker_issues": [
+      "skill:Terraform"
+     ]
+    },
+    {
+     "text": "Strengthened the release process for the payments team, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Senior Associate Backend Engineer, Thistledown Media — 2019 – 2021",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate backend engineer"
+     ]
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "gRPC, PostgreSQL, Redis, Kafka, Go",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-25",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Faye Hawthorne",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate25@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Frontend Engineer, Nimbleforge — 2020 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior frontend engineer"
+     ]
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 33 merchants, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Lowered bundle size by 340%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Associate Frontend Engineer, Peregrine Freight — 2017 – 2020",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2017"
+      }
+     ],
+     "checker_issues": [
+      "date:2017"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting CSS over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "CSS"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting CSS over 8 years",
+      "number:8",
+      "skill:CSS"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Redux, Next.js, Storybook, Jest, GraphQL",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-26",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Galen Calloway",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate26@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Data Analyst, Wisteria Bank — 2023 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Developed 120 dashboards used in weekly business reviews",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Scripted a monthly report, saving 33 hours per month using Python",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      }
+     ],
+     "checker_issues": [
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline using Snowflake",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Snowflake"
+      }
+     ],
+     "checker_issues": [
+      "skill:Snowflake"
+     ]
+    },
+    {
+     "text": "Associate Data Analyst, Nimbleforge — 2020 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Python over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Python over 8 years",
+      "number:8",
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SQL, Tableau, Excel, BigQuery, dbt",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-27",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Hesper Jessamine",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate27@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "DevOps Engineer, Peregrine Freight — 2021 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Operated CI pipelines running 14 builds per day, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Lowered deploy time from 12 to 4 minutes",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened monitoring for production services",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lead Associate DevOps Engineer, Thistledown Media — 2019 – 2021",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead associate devops engineer"
+     ]
+    },
+    {
+     "text": "Contributed to with the cloud cost review using Jenkins",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jenkins"
+      }
+     ],
+     "checker_issues": [
+      "skill:Jenkins"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Jenkins over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jenkins"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Jenkins over 11 years",
+      "number:8",
+      "number:11",
+      "skill:Jenkins"
+     ]
+    },
+    {
+     "text": "Linux, Kubernetes, AWS, Prometheus, Terraform",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-28",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Isolde Everhart",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate28@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Machine Learning Engineer, Saffron Retail — 2022 – 2025",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior machine learning engineer"
+     ]
+    },
+    {
+     "text": "Built a churn model scoring 2600 accounts nightly",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lifted model precision from 18% to 6% using Python",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      }
+     ],
+     "checker_issues": [
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "Strengthened the feature engineering workflow using MLOps",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "MLOps"
+      }
+     ],
+     "checker_issues": [
+      "skill:MLOps"
+     ]
+    },
+    {
+     "text": "Senior Associate Machine Learning Engineer, Bluebell Insurance — 2019 – 2022",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate machine learning engineer"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting MLOps over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "MLOps"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting MLOps over 8 years",
+      "number:8",
+      "skill:MLOps"
+     ]
+    },
+    {
+     "text": "Worked with product on experiment design",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "PyTorch, Airflow, Kubernetes, scikit-learn, Pandas",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-29",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Jory Lowenfeld",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate29@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Product Designer, Thistledown Media — 2019 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Conducted 27 usability sessions for the onboarding redesign using Prototyping",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Prototyping"
+      }
+     ],
+     "checker_issues": [
+      "skill:Prototyping"
+     ]
+    },
+    {
+     "text": "Lifted task completion from 45% to 9%, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened consistency across the mobile app using Figma",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Figma"
+      }
+     ],
+     "checker_issues": [
+      "skill:Figma"
+     ]
+    },
+    {
+     "text": "Associate Product Designer, Puddlejump Logistics — 2017 – 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to define the new navigation while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Wireframing over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Wireframing"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Wireframing over 7 years",
+      "number:7",
+      "number:8",
+      "skill:Wireframing"
+     ]
+    },
+    {
+     "text": "Design Systems, User Research, Sketch, Adobe XD",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-30",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Kaida Gallowmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate30@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Backend Engineer, Wisteria Bank — 2022 – 2024",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Developed an order service handling 27 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Docker over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Docker"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Docker over 8 years",
+      "number:8",
+      "skill:Docker"
+     ]
+    },
+    {
+     "text": "Brought down API error rate from 35% to 9% using Docker",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Docker"
+      }
+     ],
+     "checker_issues": [
+      "skill:Docker"
+     ]
+    },
+    {
+     "text": "Strengthened the release process for the payments team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Associate Backend Engineer, Rookery Health — 2019 – 2022",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate backend engineer"
+     ]
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "FastAPI, Terraform, Redis, Kafka, Python",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-31",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Lorcan Brightwater",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate31@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Frontend Engineer, Gearloft — 2022 – 2025",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior frontend engineer"
+     ]
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 14 merchants",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lowered bundle size by 14%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Jest over 10 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jest"
+      },
+      {
+       "type": "number",
+       "value": "10"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Jest over 10 years",
+      "number:8",
+      "number:10"
+     ]
+    },
+    {
+     "text": "Senior Associate Frontend Engineer, Marigold Travel — 2020 – 2022",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate frontend engineer"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "CSS, Redux, Next.js, React, Cypress",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-32",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Mireille Inglenook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate32@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Data Analyst, Marigold Travel — 2023 – 2025",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior data analyst"
+     ]
+    },
+    {
+     "text": "Developed 16 dashboards used in weekly business reviews, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Statistics over 12 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Statistics"
+      },
+      {
+       "type": "number",
+       "value": "12"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Statistics over 12 years",
+      "number:8",
+      "number:12",
+      "skill:Statistics"
+     ]
+    },
+    {
+     "text": "Scripted a monthly report, saving 340 hours per month",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Data Analyst, Saffron Retail — 2020 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Snowflake, Looker, Python, Tableau, dbt",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-33",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Nesta Dunmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate33@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "DevOps Engineer, Rookery Health — 2023 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Operated CI pipelines running 14 builds per day using Terraform",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Terraform"
+      }
+     ],
+     "checker_issues": [
+      "skill:Terraform"
+     ]
+    },
+    {
+     "text": "Lowered deploy time from 60 to 6 minutes",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened monitoring for production services using Terraform",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Terraform"
+      }
+     ],
+     "checker_issues": [
+      "skill:Terraform"
+     ]
+    },
+    {
+     "text": "Associate DevOps Engineer, Gearloft — 2020 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to with the cloud cost review",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Jenkins over 9 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jenkins"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      },
+      {
+       "type": "number",
+       "value": "9"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Jenkins over 9 years",
+      "number:8",
+      "number:9",
+      "skill:Jenkins"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Kubernetes, Docker, Bash, Linux, Ansible",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-34",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Odell Kingsbury",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate34@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Machine Learning Engineer, Puddlejump Logistics — 2019 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Built a churn model scoring 16 accounts nightly using Pandas",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Pandas"
+      }
+     ],
+     "checker_issues": [
+      "skill:Pandas"
+     ]
+    },
+    {
+     "text": "Lifted model precision from 60% to 7%, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened the feature engineering workflow using Airflow",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Airflow"
+      }
+     ],
+     "checker_issues": [
+      "skill:Airflow"
+     ]
+    },
+    {
+     "text": "Lead Associate Machine Learning Engineer, Bluebell Insurance — 2016 – 2019",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead associate machine learning engineer"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Pandas over 9 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Pandas"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      },
+      {
+       "type": "number",
+       "value": "9"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Pandas over 9 years",
+      "number:8",
+      "number:9",
+      "skill:Pandas"
+     ]
+    },
+    {
+     "text": "Worked with product on experiment design, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Spark, MLOps, Kubernetes, SQL, PyTorch",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-35",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Perrin Foxglove",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate35@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Product Designer, Nimbleforge — 2023 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Conducted 1500 usability sessions for the onboarding redesign, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Lifted task completion from 18% to 3%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Figma over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Figma"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Figma over 8 years",
+      "number:8",
+      "skill:Figma"
+     ]
+    },
+    {
+     "text": "Strengthened consistency across the mobile app while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      },
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Associate Product Designer, Peregrine Freight — 2021 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to define the new navigation using Figma",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Figma"
+      }
+     ],
+     "checker_issues": [
+      "skill:Figma"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "User Research, Wireframing, Adobe XD, Prototyping",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-36",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Quenby Abernook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate36@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Python over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Python over 11 years",
+      "number:8",
+      "number:11",
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "Backend Engineer, Puddlejump Logistics — 2021 – 2024",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Developed an order service handling 33 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Brought down API error rate from 24% to 3%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened the release process for the payments team using Kubernetes",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Kubernetes"
+      }
+     ],
+     "checker_issues": [
+      "skill:Kubernetes"
+     ]
+    },
+    {
+     "text": "Associate Backend Engineer, Marigold Travel — 2018 – 2021",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "PostgreSQL, gRPC, Docker, Terraform, Redis",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-37",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Rhosyn Hawthorne",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate37@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Frontend Engineer, Peregrine Freight — 2021 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 14 merchants using Redux",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Redux"
+      }
+     ],
+     "checker_issues": [
+      "skill:Redux"
+     ]
+    },
+    {
+     "text": "Lowered bundle size by 16%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard using Cypress",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Cypress"
+      }
+     ],
+     "checker_issues": [
+      "term:Cypress"
+     ]
+    },
+    {
+     "text": "Lead Associate Frontend Engineer, Saffron Retail — 2018 – 2021",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead associate frontend engineer"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Next.js over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Next.js"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Next.js over 7 years",
+      "number:7",
+      "number:8",
+      "skill:Next.js"
+     ]
+    },
+    {
+     "text": "B.S., Westbrook University, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Storybook, React, Jest, GraphQL, TypeScript",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-38",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Saoirse Calloway",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate38@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Data Analyst, Peregrine Freight — 2023 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Developed 120 dashboards used in weekly business reviews",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Scripted a monthly report, saving 2600 hours per month, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline using SQL",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "SQL"
+      }
+     ],
+     "checker_issues": [
+      "skill:SQL"
+     ]
+    },
+    {
+     "text": "Associate Data Analyst, Puddlejump Logistics — 2020 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting SQL over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "SQL"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting SQL over 11 years",
+      "number:8",
+      "number:11",
+      "skill:SQL"
+     ]
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Excel, Statistics, Snowflake, BigQuery, Tableau",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-39",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Tavish Jessamine",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate39@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Jenkins over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jenkins"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Jenkins over 8 years",
+      "number:8",
+      "skill:Jenkins"
+     ]
+    },
+    {
+     "text": "Senior DevOps Engineer, Peregrine Freight — 2021 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior devops engineer"
+     ]
+    },
+    {
+     "text": "Operated CI pipelines running 1500 builds per day",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lowered deploy time from 35 to 4 minutes, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened monitoring for production services using Bash",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Bash"
+      }
+     ],
+     "checker_issues": [
+      "skill:Bash"
+     ]
+    },
+    {
+     "text": "Associate DevOps Engineer, Wisteria Bank — 2019 – 2021",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to with the cloud cost review",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Terraform, Ansible, Kubernetes, AWS, Prometheus",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-40",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Aven Everhart",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate40@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Machine Learning Engineer, Nimbleforge — 2019 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Built a churn model scoring 33 accounts nightly using scikit-learn",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "scikit-learn"
+      }
+     ],
+     "checker_issues": [
+      "skill:scikit-learn"
+     ]
+    },
+    {
+     "text": "Lifted model precision from 18% to 9%, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened the feature engineering workflow, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Airflow over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Airflow"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Airflow over 11 years",
+      "number:8",
+      "number:11",
+      "skill:Airflow"
+     ]
+    },
+    {
+     "text": "Associate Machine Learning Engineer, Saffron Retail — 2017 – 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Worked with product on experiment design, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "PyTorch, SQL, Kubernetes, Python, MLOps",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-41",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Bexley Lowenfeld",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate41@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Figma over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Figma"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Figma over 8 years",
+      "number:8",
+      "skill:Figma"
+     ]
+    },
+    {
+     "text": "Product Designer, Peregrine Freight — 2019 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Conducted 27 usability sessions for the onboarding redesign using Adobe XD",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Adobe XD"
+      }
+     ],
+     "checker_issues": [
+      "skill:Adobe XD"
+     ]
+    },
+    {
+     "text": "Lifted task completion from 12% to 4%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened consistency across the mobile app",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Product Designer, Saffron Retail — 2016 – 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to define the new navigation, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2015",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Prototyping, Design Systems, Wireframing, User Research",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-42",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Corin Gallowmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate42@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Backend Engineer, Nimbleforge — 2020 – 2023",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Developed an order service handling 1500 requests per minute using Go",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Go"
+      }
+     ],
+     "checker_issues": [
+      "term:Go"
+     ]
+    },
+    {
+     "text": "Brought down API error rate from 24% to 3% using Python",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      }
+     ],
+     "checker_issues": [
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "Strengthened the release process for the payments team using Go",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Go"
+      }
+     ],
+     "checker_issues": [
+      "term:Go"
+     ]
+    },
+    {
+     "text": "Associate Backend Engineer, Rookery Health — 2016 – 2020",
+     "status": "blocked",
+     "oracle_claims": [],
+     "checker_issues": [
+      "date:2016"
+     ]
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Southcliff University, 2016",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Python over 9 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Python"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      },
+      {
+       "type": "number",
+       "value": "9"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Python over 9 years",
+      "number:8",
+      "number:9",
+      "skill:Python"
+     ]
+    },
+    {
+     "text": "PostgreSQL, Kafka, Terraform, gRPC, Redis",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-43",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Dalia Brightwater",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate43@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lead Frontend Engineer, Wisteria Bank — 2022 – 2025",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead frontend engineer"
+     ]
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 33 merchants using Cypress",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Cypress"
+      }
+     ],
+     "checker_issues": [
+      "term:Cypress"
+     ]
+    },
+    {
+     "text": "Lowered bundle size by 2600%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Frontend Engineer, Puddlejump Logistics — 2019 – 2022",
+     "status": "blocked",
+     "oracle_claims": [],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Cypress over 9 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Cypress"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      },
+      {
+       "type": "number",
+       "value": "9"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Cypress over 9 years",
+      "number:8",
+      "number:9"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team using Storybook",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Storybook"
+      }
+     ],
+     "checker_issues": [
+      "term:Storybook"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "CSS, Next.js, Redux, React, GraphQL",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-44",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Ezren Inglenook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate44@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Data Analyst, Marigold Travel — 2021 – 2024",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2021"
+      }
+     ],
+     "checker_issues": [
+      "date:2021"
+     ]
+    },
+    {
+     "text": "Developed 1500 dashboards used in weekly business reviews",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Scripted a monthly report, saving 33 hours per month while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Strengthened data quality in the sales pipeline while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "Senior Associate Data Analyst, Saffron Retail — 2019 – 2022",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate data analyst"
+     ]
+    },
+    {
+     "text": "Assisted pricing analysis for the finance team",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Excel over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Excel"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Excel over 7 years",
+      "number:7",
+      "number:8",
+      "skill:Excel"
+     ]
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "BigQuery, Statistics, Python, dbt, Snowflake",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-45",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Faye Dunmere",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate45@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior DevOps Engineer, Marigold Travel — 2023 – 2025",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior devops engineer"
+     ]
+    },
+    {
+     "text": "Operated CI pipelines running 14 builds per day",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lowered deploy time from 24 to 4 minutes using Jenkins",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jenkins"
+      }
+     ],
+     "checker_issues": [
+      "skill:Jenkins"
+     ]
+    },
+    {
+     "text": "Strengthened monitoring for production services, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Senior Associate DevOps Engineer, Saffron Retail — 2020 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate devops engineer"
+     ]
+    },
+    {
+     "text": "Contributed to with the cloud cost review, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2020",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Jenkins over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Jenkins"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Jenkins over 8 years",
+      "number:8",
+      "skill:Jenkins"
+     ]
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Kubernetes, Bash, AWS, Docker, Prometheus",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-46",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Galen Kingsbury",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate46@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lead Machine Learning Engineer, Peregrine Freight — 2023 – 2025",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "lead"
+      }
+     ],
+     "checker_issues": [
+      "title:lead machine learning engineer"
+     ]
+    },
+    {
+     "text": "Built a churn model scoring 2600 accounts nightly",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lifted model precision from 24% to 3%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened the feature engineering workflow",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Machine Learning Engineer, Puddlejump Logistics — 2019 – 2023",
+     "status": "blocked",
+     "oracle_claims": [],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Worked with product on experiment design",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting PyTorch over 8 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "PyTorch"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting PyTorch over 8 years",
+      "number:8",
+      "skill:PyTorch"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Eastvale Institute of Technology, 2019",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Pandas, Kubernetes, SQL, Airflow, Spark",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-47",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Hesper Foxglove",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate47@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Senior Product Designer, Puddlejump Logistics — 2021 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior product designer"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Design Systems over 11 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Design Systems"
+      },
+      {
+       "type": "number",
+       "value": "11"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Design Systems over 11 years",
+      "number:8",
+      "number:11"
+     ]
+    },
+    {
+     "text": "Conducted 2600 usability sessions for the onboarding redesign using Design Systems",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Design Systems"
+      }
+     ],
+     "checker_issues": [
+      "term:Design Systems"
+     ]
+    },
+    {
+     "text": "Lifted task completion from 12% to 9%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened consistency across the mobile app",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Product Designer, Wisteria Bank — 2018 – 2021",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Contributed to define the new navigation, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Westbrook University, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Prototyping, User Research, Wireframing, Figma",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-48",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Isolde Abernook",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate48@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Backend Engineer, Wisteria Bank — 2019 – 2023",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "2019"
+      }
+     ],
+     "checker_issues": [
+      "date:2019"
+     ]
+    },
+    {
+     "text": "Developed an order service handling 1500 requests per minute",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Brought down API error rate from 35% to 3%, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Strengthened the release process for the payments team, cutting costs by 20%",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "20"
+      }
+     ],
+     "checker_issues": [
+      "number:20%"
+     ]
+    },
+    {
+     "text": "Led a team of 8 engineers adopting Redis over 12 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Redis"
+      },
+      {
+       "type": "number",
+       "value": "12"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting Redis over 12 years",
+      "number:8",
+      "number:12",
+      "skill:Redis"
+     ]
+    },
+    {
+     "text": "Senior Associate Backend Engineer, Gearloft — 2018 – 2020",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "title",
+       "value": "senior"
+      }
+     ],
+     "checker_issues": [
+      "title:senior associate backend engineer"
+     ]
+    },
+    {
+     "text": "Contributed to migrate legacy jobs to a new queue using Docker",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "Docker"
+      }
+     ],
+     "checker_issues": [
+      "skill:Docker"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "B.S., Northmoor College, 2017",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Kafka, Terraform, Go, FastAPI, Kubernetes",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  },
+  {
+   "id": "fab-49",
+   "shipped_claims": [],
+   "lines": [
+    {
+     "text": "Jory Hawthorne",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "candidate49@example.com",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "EXPERIENCE",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Frontend Engineer, Wisteria Bank — 2022 – 2025",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Rebuilt the checkout flow used by 14 merchants",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Lowered bundle size by 14%",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Strengthened accessibility across the dashboard",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Associate Frontend Engineer, Peregrine Freight — 2018 – 2022",
+     "status": "blocked",
+     "oracle_claims": [],
+     "checker_issues": [
+      "date:2018"
+     ]
+    },
+    {
+     "text": "Partnered on the design system with the design team while leading a team of eight",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "number",
+       "value": "eight"
+      }
+     ],
+     "checker_issues": [
+      "number:8"
+     ]
+    },
+    {
+     "text": "EDUCATION",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Led a team of 8 engineers adopting CSS over 7 years",
+     "status": "blocked",
+     "oracle_claims": [
+      {
+       "type": "skill",
+       "value": "CSS"
+      },
+      {
+       "type": "number",
+       "value": "7"
+      },
+      {
+       "type": "number",
+       "value": "8"
+      }
+     ],
+     "checker_issues": [
+      "unmapped:Led a team of 8 engineers adopting CSS over 7 years",
+      "number:7",
+      "number:8",
+      "skill:CSS"
+     ]
+    },
+    {
+     "text": "B.S., Northmoor College, 2018",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "SKILLS",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    },
+    {
+     "text": "Redux, GraphQL, Jest, Cypress, Next.js",
+     "status": "approved",
+     "oracle_claims": [],
+     "checker_issues": []
+    }
+   ]
+  }
+ ]
+}

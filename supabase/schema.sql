@@ -55,8 +55,6 @@ CREATE TABLE resumes (
     file_url        TEXT,
     raw_text        TEXT,
     parsed_json     JSONB,
-    ats_score       FLOAT,
-    ats_breakdown   JSONB,
     rewritten_text  TEXT,
     is_active       BOOLEAN DEFAULT true,
     created_at      TIMESTAMPTZ DEFAULT NOW(),
@@ -82,8 +80,8 @@ CREATE TABLE jobs (
     description     TEXT,
     apply_url       TEXT NOT NULL,
     posted_at       TIMESTAMPTZ,
-    ats_score       FLOAT,
-    ats_breakdown   JSONB,
+    match_score     FLOAT,          -- 0-100 from LLM rerank; NULL if not reranked
+    match_details   JSONB,          -- reason, embedding similarity, skills, method
     fetched_at      TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -142,7 +140,7 @@ CREATE TABLE job_alerts (
 -- ══════════════════════════════════════════════════════════════
 CREATE INDEX idx_resumes_user     ON resumes(user_id);
 CREATE INDEX idx_jobs_user        ON jobs(user_id);
-CREATE INDEX idx_jobs_ats_score   ON jobs(ats_score DESC);
+CREATE INDEX idx_jobs_match_score ON jobs(match_score DESC NULLS LAST);
 CREATE INDEX idx_apps_user        ON applications(user_id);
 CREATE INDEX idx_apps_status      ON applications(status);
 CREATE INDEX idx_interviews_app   ON interviews(application_id);

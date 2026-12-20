@@ -17,11 +17,11 @@ pydantic-settings==2.3.0
 email-validator==2.1.1
 
 # ── AI ───────────────────────────────────────────────────────
-anthropic==0.28.0
+anthropic==2.23.0              # sends API version 2026-10-21; Apache-2.0 from 2.x
 google-generativeai==0.7.2
 
 # ── Resume Parsing ───────────────────────────────────────────
-pymupdf==1.24.3
+pymupdf==1.28.2
 python-docx==1.1.2
 
 # ── HTTP ─────────────────────────────────────────────────────
@@ -29,7 +29,7 @@ httpx==0.27.0
 feedparser==6.0.11
 
 # ── Email ────────────────────────────────────────────────────
-resend==0.8.0
+resend==2.30.1
 
 # ── Redis (Upstash) ──────────────────────────────────────────
 redis==5.0.4
@@ -51,11 +51,11 @@ charset-normalizer==3.3.2
 click==8.1.7
 cryptography==42.0.8
 dnspython==2.6.1
-h11==0.14.0
-httpcore==1.0.5
+h11==0.16.0                    # httpcore2 (via anthropic) needs >=0.16
+httpcore==1.0.9                # 1.0.9 accepts h11>=0.16, required by anthropic->httpx2->httpcore2
 idna==3.7
 requests==2.32.3
 sniffio==1.3.1
 starlette==0.37.2
-typing_extensions==4.12.2
+typing_extensions==4.16.0     # anthropic 2.x needs >=4.14
 urllib3==2.2.2

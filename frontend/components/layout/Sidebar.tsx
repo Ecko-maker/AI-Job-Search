@@ -4,22 +4,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn, tierLabel } from "@/lib/utils";
 import { useAuthStore } from "@/lib/store";
+import { EXPERIMENTAL_ENABLED } from "@/lib/features";
 
-const navItems = [
+const allNavItems: { href: string; icon: string; label: string; badge?: string; experimental?: boolean }[] = [
   { href: "/dashboard",           icon: "🏠", label: "Dashboard"          },
   { href: "/dashboard/resume",    icon: "📄", label: "Résumé"             },
   { href: "/dashboard/jobs",      icon: "🔍", label: "Job Hunter"         },
   { href: "/dashboard/interview", icon: "🎯", label: "Interview Prep"     },
   { href: "/dashboard/research",  icon: "🏢", label: "Company Research"   },
-  { href: "/dashboard/linkedin",  icon: "💼", label: "LinkedIn Optimizer", badge: "New" },
-  { href: "/dashboard/salary",    icon: "💰", label: "Salary Negotiation", badge: "New" },
-  { href: "/dashboard/cold-email",icon: "📧", label: "Cold Email",         badge: "New" },
-  { href: "/dashboard/alerts",    icon: "🔔", label: "Job Alerts",         badge: "New" },
-  { href: "/dashboard/referrals", icon: "🤝", label: "Referral Finder",    badge: "New" },
+  { href: "/dashboard/linkedin",  icon: "💼", label: "LinkedIn Optimizer", badge: "Experimental", experimental: true },
+  { href: "/dashboard/salary",    icon: "💰", label: "Salary Negotiation", badge: "Experimental", experimental: true },
+  { href: "/dashboard/cold-email",icon: "📧", label: "Cold Email",         badge: "Experimental", experimental: true },
+  { href: "/dashboard/alerts",    icon: "🔔", label: "Job Alerts",         badge: "Experimental", experimental: true },
+  { href: "/dashboard/referrals", icon: "🤝", label: "Referral Finder",    badge: "Experimental", experimental: true },
   { href: "/dashboard/tracker",   icon: "🗂️", label: "Tracker"            },
   { href: "/dashboard/analytics", icon: "📊", label: "Analytics"          },
   { href: "/dashboard/settings",  icon: "⚙️", label: "Settings"           },
 ];
+const navItems = allNavItems.filter((i) => EXPERIMENTAL_ENABLED || !i.experimental);
 
 export default function Sidebar() {
   const pathname = usePathname();

@@ -3,7 +3,6 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
-from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update
@@ -14,6 +13,8 @@ from middleware.auth import get_current_user
 from middleware.rate_limit import check_and_increment, OpCategory
 from services.resume_parser import process_resume
 from services.ai.router import get_ai_client, get_tier_info
+from tailoring.pipeline import TailoringError, tailor_resume_async
+from features import require_experimental
 
 router = APIRouter()
 
@@ -40,7 +41,8 @@ class BulletRequest(BaseModel):
 
 
 class RewriteRequest(BaseModel):
-    resume_id: str
+    resume_id:   str
+    target_role: str = ""
 
 
 class FormatRequest(BaseModel):
@@ -96,8 +98,6 @@ async def upload_resume(
         filename    = file.filename,
         raw_text    = result["raw_text"],
         parsed_json = result["parsed"],
-        ats_score   = result["ats"].get("overall_score"),
-        ats_breakdown = result["ats"],
         is_active   = True,
     )
     db.add(resume)
@@ -108,7 +108,6 @@ async def upload_resume(
         "resume_id": str(resume.id),
         "filename":  resume.filename,
         "parsed":    result["parsed"],
-        "ats":       result["ats"],
         "tier_info": get_tier_info(user),
         "message":   "Résumé uploaded and parsed successfully.",
     }
@@ -131,7 +130,6 @@ async def list_resumes(
         {
             "id":        str(r.id),
             "filename":  r.filename,
-            "ats_score": r.ats_score,
             "is_active": r.is_active,
             "created_at":r.created_at.isoformat() if r.created_at else None,
         }
@@ -158,49 +156,50 @@ async def get_resume(
         "filename":     resume.filename,
         "raw_text":     resume.raw_text,
         "parsed_json":  resume.parsed_json,
-        "ats_score":    resume.ats_score,
-        "ats_breakdown":resume.ats_breakdown,
         "rewritten":    resume.rewritten_text,
         "is_active":    resume.is_active,
         "created_at":   resume.created_at.isoformat() if resume.created_at else None,
     }
 
 
-# ── POST /resume/rewrite (STREAMING) ─────────────────────────
-@router.post("/rewrite/stream")
-async def rewrite_resume_stream(
+# ── Checked tailoring ─────────────────────────────────────────
+# Rewrite, tailor and bullet improvement all run through tailoring/:
+# the LLM proposes lines citing source lines, the checker blocks any
+# line with unsupported skills, titles, numbers or dates, and the
+# response lists blocked lines with reasons. There is no unchecked path.
+
+async def _load_resume(resume_id: str, user, db):
+    from models.models import Resume
+    result = await db.execute(select(Resume).where(Resume.id == resume_id, Resume.user_id == user.id))
+    resume = result.scalar_one_or_none()
+    if not resume or not resume.raw_text:
+        raise HTTPException(status_code=404, detail="Resume not found.")
+    return resume
+
+
+async def _checked_tailor(user, source_text: str, target_role: str = "", job_text: str = "") -> dict:
+    client = get_ai_client(user)
+    try:
+        report = await tailor_resume_async(source_text, client.complete_json, target_role=target_role, job_text=job_text)
+    except (TailoringError, ValueError) as e:
+        raise HTTPException(status_code=502, detail=f"Tailoring failed: {e}")
+    return {**report.to_dict(), "tier_info": get_tier_info(user)}
+
+
+# ── POST /resume/rewrite ──────────────────────────────────────
+@router.post("/rewrite")
+async def rewrite_resume(
     req: RewriteRequest,
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Streaming rewrite — returns text chunks in real time."""
     from models.models import Resume
-
-    result = await db.execute(
-        select(Resume).where(Resume.id == req.resume_id, Resume.user_id == user.id)
-    )
-    resume = result.scalar_one_or_none()
-    if not resume or not resume.raw_text:
-        raise HTTPException(status_code=404, detail="Resume not found.")
-
+    resume = await _load_resume(req.resume_id, user, db)
     await check_and_increment(user, OpCategory.RESUME, db)
-
-    client = get_ai_client(user)
-
-    async def generate():
-        full = ""
-        async for chunk in client.rewrite_resume(resume.raw_text):
-            full += chunk
-            yield chunk
-        # Save the rewritten text
-        await db.execute(
-            update(Resume)
-            .where(Resume.id == req.resume_id)
-            .values(rewritten_text=full)
-        )
-        await db.commit()
-
-    return StreamingResponse(generate(), media_type="text/plain")
+    out = await _checked_tailor(user, resume.raw_text, target_role=req.target_role)
+    await db.execute(update(Resume).where(Resume.id == resume.id).values(rewritten_text=out["final_text"]))
+    await db.commit()
+    return out
 
 
 # ── POST /resume/tailor ───────────────────────────────────────
@@ -210,25 +209,13 @@ async def tailor_resume(
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    from models.models import Resume
-    result = await db.execute(
-        select(Resume).where(Resume.id == req.resume_id, Resume.user_id == user.id)
-    )
-    resume = result.scalar_one_or_none()
-    if not resume or not resume.raw_text:
-        raise HTTPException(status_code=404, detail="Resume not found.")
-
+    resume = await _load_resume(req.resume_id, user, db)
     await check_and_increment(user, OpCategory.RESUME, db)
-    client  = get_ai_client(user)
-    tailored = await client.call(
-        "Résumé strategist. Tailor this résumé to the job description. Use only real experience. Return ONLY the tailored résumé.",
-        f"RÉSUMÉ:\n{resume.raw_text[:8000]}\n\nJOB:\n{req.job_description[:4000]}"
-    )
-    return {"tailored": tailored, "tier_info": get_tier_info(user)}
+    return await _checked_tailor(user, resume.raw_text, job_text=req.job_description)
 
 
 # ── POST /resume/cover-letter ─────────────────────────────────
-@router.post("/cover-letter")
+@router.post("/cover-letter", dependencies=[Depends(require_experimental)])  # experimental: unchecked, not evaluated
 async def cover_letter(
     req: CoverLetterRequest,
     user=Depends(get_current_user),
@@ -251,7 +238,7 @@ async def cover_letter(
 
 
 # ── POST /resume/gap-analysis ─────────────────────────────────
-@router.post("/gap-analysis")
+@router.post("/gap-analysis", dependencies=[Depends(require_experimental)])  # experimental
 async def gap_analysis(
     req: GapRequest,
     user=Depends(get_current_user),
@@ -281,9 +268,9 @@ async def improve_bullets(
     if not req.bullets:
         raise HTTPException(status_code=400, detail="Provide at least one bullet.")
     await check_and_increment(user, OpCategory.RESUME, db)
-    client   = get_ai_client(user)
-    improved = await client.improve_bullets(req.bullets)
-    return {"improved_bullets": improved, "tier_info": get_tier_info(user)}
+    # The user's bullets are the source: improved wording may not add facts.
+    source = "\n".join(b.strip() for b in req.bullets if b.strip())
+    return await _checked_tailor(user, source, target_role="stronger, clearer résumé bullets")
 
 
 # ── DELETE /resume/{id} ───────────────────────────────────────

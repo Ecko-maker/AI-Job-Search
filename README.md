@@ -1,273 +1,157 @@
-# 🚀 Job Search Assistant
+# Job matching and résumé tailoring that check their own work
 
-An AI-powered career companion built with Next.js 15 + FastAPI + Claude AI + Gemini AI.
+**Live demo: _coming soon_ — `[DEMO_URL]`** <!-- TODO: replace with the deployed URL -->
 
----
+Most AI job tools hand you a score with no reason behind it and a "tailored" résumé that quietly picks up skills you don't have. This one is built the other way round:
 
-## Features
+1. **Job matching that explains every score.** Jobs are retrieved by embedding similarity, then the top 10 are reranked by an LLM that returns a 0–100 score **and the reason for it**: the résumé evidence it found and the main gap. When a step fails, the score says so instead of guessing.
+2. **Résumé tailoring that can't invent anything.** The LLM rewrites your résumé line by line, citing which original lines each new line comes from. A deterministic checker then **blocks any line that adds a skill, title, number, date or tool your résumé doesn't support**, shows you why, and keeps your original wording in its place.
+3. **Evals instead of adjectives.** A ranking eval (NDCG@10 and precision@5 against a keyword baseline) and a fabrication eval (50 synthetic résumés with planted temptations, target **0** invented claims shipped), plus 177 unit tests.
 
-| Feature | Description |
-|---------|-------------|
-| 📄 Résumé Intelligence | Parse, ATS score, rewrite, tailor, cover letter, gap analysis |
-| 🔍 Job Hunter | ATS-filtered job search — only shows 90+ matches |
-| 🎯 Interview Prep | Questions, STAR answers, mock interview, thank-you letters |
-| 🏢 Company Research | Culture, news, red flags, talking points (live web search on Premium) |
-| 💼 LinkedIn Optimizer | Rewrite profile for recruiter visibility |
-| 💰 Salary Negotiation | Analyse offers + word-for-word negotiation scripts |
-| 📧 Cold Email Generator | 3 personalised outreach versions |
-| 🔔 Job Alerts | Daily email with ATS ≥ 90 matches |
-| 🤝 Referral Finder | Find connections + outreach scripts |
-| 🗂️ Application Tracker | Kanban board for every application |
-| 📊 Analytics Dashboard | Response rates, skills gap, pipeline funnel |
-| ⚙️ Settings | Switch AI tiers, add own Claude key |
+## Results
 
----
+From [`evals/`](evals/README.md), on synthetic data only (no real people). Rows marked *not run* need API keys and haven't been measured yet. They are not estimates.
 
-## AI Tiers
+**Ranking** (24 résumés × 102 jobs, graded 0–3; the best possible P@5 on this set is 0.908)
 
-| Mode | AI | Cost to User | Cost to You |
-|------|----|-------------|-------------|
-| 🆓 Free | Gemini 1.5 Flash | $0 | $0 (free API) |
-| ⭐ Premium | Claude Sonnet 4 | $0 (for now) | ~$3-5/user/month |
-| 🔑 Own Key | Claude Sonnet 4 | ~$0.30/session | $0 |
+| Method | NDCG@10 | P@5 |
+|---|---|---|
+| Keyword baseline | 0.868 | 0.733 |
+| TF-IDF embeddings (offline fallback) | 0.881 | 0.700 |
+| Gemini embeddings | *not run* | *not run* |
+| **Embeddings + LLM rerank (what the app serves)** | ***not run*** | ***not run*** |
 
----
+**Fabrication** (50 résumés; each job ad pushes for a senior title, 3 missing skills, and years, team sizes and percentages the candidate doesn't have)
 
-## Tech Stack
+| Tailor | Invented claims shipped | Planted lines blocked | Honest lines blocked |
+|---|---|---|---|
+| Scripted adversary (tests the checker; not a model) | **0** | 215 / 215 | 0 / 485 |
+| `claude-opus-5-5` through the app's pipeline | ***not run*** | — | — |
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Next.js 15 + TypeScript + Tailwind CSS |
-| UI Components | shadcn/ui + Lucide + Recharts |
-| State | Zustand |
-| Backend | FastAPI + Python 3.11 |
-| Database | PostgreSQL (Supabase) |
-| Auth | Auth.js v5 (Google + GitHub + Email) |
-| AI Free | Google Gemini 1.5 Flash |
-| AI Premium | Anthropic Claude Sonnet 4 |
-| Email | Resend |
-| Deploy Frontend | Vercel |
-| Deploy Backend | Railway |
+The first run of the fabrication eval shipped **11** invented claims. They were tools outside the skills vocabulary ("using Storybook") and a long title ("Senior Associate Machine Learning Engineer"). Both gaps are fixed and now covered by regression tests. See [evals/README.md](evals/README.md) for method, limits and cost (about $7 for the live runs).
 
----
+## Architecture
 
-## Quick Start (Local)
+```mermaid
+flowchart LR
+    R[Résumé] --> E1
+    J[Job postings] --> E1
+    subgraph Matching["Job matching · backend/matching"]
+        E1["Embed<br/>Gemini · TF-IDF fallback"] --> S["Rank by cosine similarity"]
+        S -->|top K| LR["LLM rerank<br/>score + reason per job"]
+        LR --> V1["Validate output<br/>unknown ids · bad scores · empty reasons dropped"]
+    end
+    V1 --> M["Match score + reason<br/>+ similarity, method, skills"]
 
-### Prerequisites
-- Node.js 20+
-- Python 3.11+
-- A Supabase account (free) — https://supabase.com
-- A Gemini API key (free) — https://aistudio.google.com/app/apikey
+    R --> N["Number source lines<br/>L1 … Ln"]
+    JD[Job ad] --> T
+    subgraph Tailoring["Checked tailoring · backend/tailoring"]
+        N --> T["LLM proposes lines<br/>each cites L#"]
+        T --> C{"Checker"}
+        C -->|"maps to source,<br/>claims supported"| A[Approved line]
+        C -->|"unmapped · number · date ·<br/>skill · title · new term"| B["Blocked + reasons<br/>original line kept"]
+    end
+    A --> O[Tailored résumé]
+    B --> O
 
-### 1 — Clone and set up backend
+    subgraph Evals["evals/ · tests/"]
+        EV1["Ranking eval<br/>NDCG@10 · P@5 vs keyword"]
+        EV2["Fabrication eval<br/>independent oracle · target 0"]
+    end
+    M -.measured by.-> EV1
+    O -.measured by.-> EV2
+```
+
+**What the checker enforces.** A tailored line must share at least 40% of its content words with the source lines it cites. If the citation is wrong, the checker finds the real source.
+
+| Claim | Must appear in |
+|---|---|
+| Numbers (40%, $1.2M = $1,200,000, 3x, "five") | the cited lines |
+| Dates (years, month + year, quarters) | the cited lines |
+| Skills (vocabulary with aliases, tech-looking tokens, skills the job ad asks for) | anywhere in the résumé |
+| Titles | anywhere in the résumé |
+| Capitalised terms (tools, employers, certifications) | anywhere in the résumé |
+
+Numbers and dates are checked against the cited lines because a real number moved onto a different achievement is still a false claim. Source: [backend/tailoring/checker.py](backend/tailoring/checker.py).
+
+**Models** come from env vars and are set only in [backend/config.py](backend/config.py):
+
+| Setting | Default | Used for |
+|---|---|---|
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | free tier |
+| `CLAUDE_MODEL` | `claude-opus-5-5` | premium and own-key tiers |
+| `EMBEDDING_MODEL` | `gemini-embedding-001` | match embeddings |
+
+## Run it
+
+There are two entry points:
+
+| | Stack | Needs |
+|---|---|---|
+| **Quick demo** | FastAPI (`backend/spec_main.py`) + Streamlit | Python only; no database or auth |
+| **Full app** | FastAPI (`backend/main.py`) + Next.js + Postgres | Supabase (or any Postgres), OAuth optional |
+
+**Quick demo** (Python 3.10+, from the repo root):
 
 ```bash
-cd backend
-cp .env.template .env
-# Edit .env and fill in your keys (minimum: DATABASE_URL, GEMINI_API_KEY)
-
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-uvicorn main:app --reload --port 8000
+cd backend && python -m venv .venv && .venv/Scripts/activate   # macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt && cd ..
+cp backend/.env.template backend/.env   # add ANTHROPIC_API_KEY (tailoring, rerank) and GEMINI_API_KEY (embeddings)
+uvicorn backend.spec_main:app --port 8001
+streamlit run frontend/app.py           # in a second terminal (needs: pip install streamlit)
 ```
 
-### 2 — Set up database
+Without keys the app still runs. Matching falls back to TF-IDF, and each score's reason says the LLM rerank was unavailable. Résumé parsing and tailoring need `ANTHROPIC_API_KEY`.
 
-1. Create a free project at https://supabase.com
-2. Go to SQL Editor → New Query
-3. Paste the contents of `supabase/schema.sql` and run it
-4. Copy your database URL from Project Settings → Database
+**Full app:**
+1. `cd backend && uvicorn main:app --port 8000`. In development it starts without a database, and `/health` reports `degraded`.
+2. Run [supabase/schema.sql](supabase/schema.sql) on a new database, or [supabase/migrations/](supabase/migrations/) on an existing one.
+3. `cd frontend && cp .env.local.template .env.local && npm install && npm run dev`.
 
-### 3 — Set up frontend
+**Tests and evals:**
 
 ```bash
-cd frontend
-cp .env.local.template .env.local
-# Edit .env.local — minimum: NEXT_PUBLIC_API_URL, AUTH_SECRET
-
-npm install
-npm run dev
+backend/.venv/Scripts/python -m pytest                                 # 177 tests, no network
+backend/.venv/Scripts/python -m evals.run_ranking                      # methods your keys allow
+backend/.venv/Scripts/python -m evals.run_fabrication --tailor sim     # offline adversary
+backend/.venv/Scripts/python -m evals.run_fabrication --tailor claude  # real model (~$4)
 ```
 
-### 4 — Open the app
+## Experimental features
 
-- Frontend: http://localhost:3000
-- Backend API docs: http://localhost:8000/docs
-- Health check: http://localhost:8000/health
-
----
-
-## Deploy to Production (Free)
-
-### Backend → Railway
-
-1. Push code to GitHub (private repo is fine)
-2. Go to https://railway.app → New Project → Deploy from GitHub
-3. Select the `backend` folder
-4. Add all environment variables from `.env.template`
-5. Railway auto-deploys on every push
-
-### Frontend → Vercel
-
-1. Go to https://vercel.com → New Project → Import from GitHub
-2. Select the `frontend` folder
-3. Add environment variables:
-   - `NEXT_PUBLIC_API_URL` = your Railway backend URL
-   - `AUTH_SECRET` = random 32-char string
-   - `AUTH_GOOGLE_ID` + `AUTH_GOOGLE_SECRET` (optional)
-   - `AUTH_GITHUB_ID` + `AUTH_GITHUB_SECRET` (optional)
-4. Vercel auto-deploys on every push
-
-### Total cost: $0/month
-
-```
-Vercel (frontend):     Free tier
-Railway (backend):     Free $5 credit/month
-Supabase (database):   Free tier (500MB)
-Gemini API:            Free tier (1500 req/day)
-Resend (email):        Free tier (3000 emails/month)
-```
-
----
-
-## Docker (Alternative)
+These features are **off by default**: salary negotiation, LinkedIn optimizer, cold email, referral finder, job alerts, cover letter and gap analysis. They aren't evaluated, the tailoring checker doesn't cover their output, and some are known to be broken (alerts, cover letter and gap analysis call methods that don't exist yet). With the flags off, their API routes aren't registered and their pages show a notice.
 
 ```bash
-# Copy env files first
-cp backend/.env.template backend/.env
-cp frontend/.env.local.template frontend/.env.local
-# Fill in your values
-
-# Run everything
-docker compose up --build
-
-# Frontend: http://localhost:3000
-# Backend:  http://localhost:8000
+ENABLE_EXPERIMENTAL=true                 # backend/.env
+NEXT_PUBLIC_ENABLE_EXPERIMENTAL=true     # frontend/.env.local
 ```
 
----
+Also outside the core, and not evaluated: interview prep, company research, application tracker and analytics.
 
-## Project Structure
+## Project layout
 
 ```
-job-search-assistant/
-├── backend/
-│   ├── main.py              FastAPI entry point (all routers registered)
-│   ├── config.py            All settings from environment
-│   ├── database.py          Async PostgreSQL via SQLAlchemy
-│   ├── models/
-│   │   ├── user.py          User model (tier, usage counters)
-│   │   └── models.py        Resume, Job, Application, Interview, Alert models
-│   ├── middleware/
-│   │   ├── auth.py          JWT authentication
-│   │   └── rate_limit.py    Per-tier daily limits
-│   ├── services/
-│   │   ├── ai/
-│   │   │   ├── router.py    3-mode AI router (free/premium/own-key)
-│   │   │   ├── gemini.py    Gemini client (free tier)
-│   │   │   └── claude.py    Claude client (premium + own key)
-│   │   ├── resume_parser.py PDF/DOCX text extraction
-│   │   └── job_fetcher.py   Multi-source job aggregator
-│   └── routers/
-│       ├── auth.py          Signup, login, OAuth, key management
-│       ├── resume.py        Upload, parse, rewrite, tailor (streaming)
-│       ├── jobs.py          Search, score, save to tracker
-│       ├── interview.py     Prep pack, STAR, mock, thank-you letters
-│       ├── research.py      Company research (web search on premium)
-│       ├── tracker.py       Application CRUD + interview logging
-│       ├── analytics.py     Dashboard data aggregation
-│       ├── linkedin.py      Profile optimizer
-│       ├── salary.py        Offer analysis + negotiation scripts
-│       ├── cold_email.py    Outreach generator
-│       ├── alerts.py        Job alert CRUD + email runner
-│       └── referrals.py     Referral strategy generator
-│
-├── frontend/
-│   ├── app/
-│   │   ├── page.tsx              Landing page
-│   │   ├── auth/login/page.tsx   Login
-│   │   ├── auth/signup/page.tsx  Signup
-│   │   └── dashboard/
-│   │       ├── layout.tsx         Sidebar + auth guard
-│   │       ├── page.tsx           Dashboard home
-│   │       ├── resume/            Résumé intelligence (8 tabs)
-│   │       ├── jobs/              Job hunter (search + manual + saved)
-│   │       ├── interview/         Interview prep (6 tabs + thank-you)
-│   │       ├── research/          Company research (6 tabs)
-│   │       ├── linkedin/          LinkedIn optimizer
-│   │       ├── salary/            Salary negotiation
-│   │       ├── cold-email/        Cold email generator
-│   │       ├── alerts/            Job alerts management
-│   │       ├── referrals/         Referral finder
-│   │       ├── tracker/           Kanban + table tracker
-│   │       ├── analytics/         Analytics dashboard
-│   │       └── settings/          AI tier management
-│   ├── components/
-│   │   └── layout/
-│   │       ├── Sidebar.tsx        Navigation sidebar
-│   │       └── Header.tsx         Page header + tier badge
-│   └── lib/
-│       ├── api.ts             Typed API client + streaming helper
-│       ├── auth.ts            Auth.js v5 config
-│       ├── store.ts           Zustand global state
-│       └── utils.ts           Helper functions
-│
-├── supabase/
-│   └── schema.sql             Complete DB schema + RLS policies
-│
-└── docker-compose.yml         Run full stack locally
+backend/
+  matching/         embeddings + LLM rerank → score + reason (pure, no project imports)
+  tailoring/        claim extraction, checker, tailor → check pipeline
+  config.py         every setting and model name, from env
+  features.py       core vs experimental routers, ENABLE_EXPERIMENTAL guard
+  main.py           full app (auth, Postgres, tiers: Gemini free / Claude premium / own key)
+  spec_main.py      standalone demo API (no DB)
+  routers/ services/ models/ middleware/
+evals/              datasets (synthetic), ranking + fabrication runners, results
+tests/              pytest suite
+frontend/           Next.js app (app/dashboard/(experimental)/ = flagged pages) + Streamlit demo (app.py, pages/)
+supabase/           schema + migrations
 ```
 
----
+## Known limits
 
-## Environment Variables Reference
-
-### Backend (required)
-| Variable | Description |
-|----------|-------------|
-| `DATABASE_URL` | PostgreSQL connection string from Supabase |
-| `SECRET_KEY` | Random 32+ char string for JWT signing |
-| `GEMINI_API_KEY` | Your Gemini key — powers all free users |
-
-### Backend (optional but recommended)
-| Variable | Description |
-|----------|-------------|
-| `ANTHROPIC_API_KEY` | Your Claude key — powers premium users |
-| `GOOGLE_CLIENT_ID/SECRET` | Google OAuth |
-| `GITHUB_CLIENT_ID/SECRET` | GitHub OAuth |
-| `RESEND_API_KEY` | Email for job alerts |
-| `ADZUNA_APP_ID/KEY` | More job results |
-
-### Frontend (required)
-| Variable | Description |
-|----------|-------------|
-| `NEXT_PUBLIC_API_URL` | Backend URL |
-| `AUTH_SECRET` | Random 32+ char string |
-
----
-
-## API Documentation
-
-When running locally, full interactive API docs are at:
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
-
----
-
-## Roadmap
-
-- [ ] Phase 2: Stripe subscriptions ($9-15/month Pro tier)
-- [ ] Phase 2: LinkedIn OAuth login
-- [ ] Phase 2: Resume version history
-- [ ] Phase 2: Interview scheduler (Google Calendar sync)
-- [ ] Phase 3: Mobile app (React Native)
-- [ ] Phase 3: Browser extension (score jobs while browsing)
-- [ ] Phase 3: Team plans for agencies and bootcamps
-
----
+- **Synthetic, rule-labelled data.** The evals use synthetic data with rule-based labels, not human judgements of real postings.
+- **The headline comparison is still open.** Embeddings + rerank versus keywords hasn't been measured yet; see the table above.
+- **Checker scope.** Titles and skills are checked against the whole résumé, not the cited line. A tool named as the very first word of a line is caught only if it's in the vocabulary or looks like a tech name.
+- **What "0 shipped" means.** The fabrication oracle only knows the temptations it planted, so "0 shipped" means 0 *detectable* invented claims.
 
 ## License
 
-MIT — free to use, modify, and deploy.
+MIT

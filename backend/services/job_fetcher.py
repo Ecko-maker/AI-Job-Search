@@ -32,8 +32,8 @@ class JobListing:
     salary_max:      int | None = None
     salary_currency: str = "USD"
     tags:            list[str] = field(default_factory=list)
-    ats_score:       float | None = None
-    ats_breakdown:   dict | None = None
+    match_score:     int | None = None
+    match_details:   dict | None = None
 
     def to_dict(self) -> dict:
         return {k: v for k, v in self.__dict__.items()}

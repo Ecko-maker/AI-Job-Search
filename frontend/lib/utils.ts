@@ -30,17 +30,18 @@ export function timeAgo(date: string): string {
   return `${Math.floor(days / 30)}mo ago`;
 }
 
-export function atsScoreColor(score: number): string {
-  if (score >= 90) return "text-green-600";
-  if (score >= 75) return "text-blue-600";
-  if (score >= 60) return "text-yellow-600";
-  return "text-red-500";
+// Bands follow the rerank prompt's scale (backend/matching/scoring.py).
+export function matchScoreColor(score: number): string {
+  if (score >= 85) return "text-green-700";
+  if (score >= 65) return "text-blue-700";
+  if (score >= 40) return "text-yellow-700";
+  return "text-red-600";
 }
 
-export function atsScoreBg(score: number): string {
-  if (score >= 90) return "bg-green-50 border-green-200";
-  if (score >= 75) return "bg-blue-50 border-blue-200";
-  if (score >= 60) return "bg-yellow-50 border-yellow-200";
+export function matchScoreBg(score: number): string {
+  if (score >= 85) return "bg-green-50 border-green-200";
+  if (score >= 65) return "bg-blue-50 border-blue-200";
+  if (score >= 40) return "bg-yellow-50 border-yellow-200";
   return "bg-red-50 border-red-200";
 }
 

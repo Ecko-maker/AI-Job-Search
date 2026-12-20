@@ -12,8 +12,10 @@ import httpx, re
 from database import get_db
 from middleware.auth import get_current_user
 from middleware.rate_limit import check_and_increment, OpCategory
+from config import settings
 from services.job_fetcher import fetch_all_jobs
-from services.ai.router import get_ai_client, get_tier_info
+from services.ai.router import get_tier_info
+from services.matcher import apply_result, score_jobs
 
 router = APIRouter()
 
@@ -59,8 +61,8 @@ async def _save_job(job_dict: dict, user, db) -> str:
     if ex:
         await db.execute(
             update(Job).where(Job.id == ex.id).values(
-                ats_score=job_dict.get("ats_score"),
-                ats_breakdown=job_dict.get("ats_breakdown"),
+                match_score=job_dict.get("match_score"),
+                match_details=job_dict.get("match_details"),
             )
         )
         await db.commit()
@@ -81,8 +83,8 @@ async def _save_job(job_dict: dict, user, db) -> str:
         salary_currency = job_dict.get("salary_currency","USD"),
         description     = job_dict.get("description","")[:5000],
         apply_url       = job_dict.get("apply_url",""),
-        ats_score       = job_dict.get("ats_score"),
-        ats_breakdown   = job_dict.get("ats_breakdown"),
+        match_score     = job_dict.get("match_score"),
+        match_details   = job_dict.get("match_details"),
     )
     db.add(job)
     await db.commit()
@@ -104,36 +106,26 @@ async def search_jobs(
     # Fetch from all sources
     jobs = await fetch_all_jobs(req.keywords, req.location)
     if not jobs:
-        return {"total_fetched": 0, "qualifying": 0, "jobs": []}
+        return {"total_fetched": 0, "scored": 0, "jobs": []}
 
-    # Score each job vs resume
+    # Rank by embedding similarity, LLM-rerank the top K (score + reason each)
     await check_and_increment(user, OpCategory.JOB, db)
-    client     = get_ai_client(user)
-    qualifying = []
+    job_dicts = [j.to_dict() for j in jobs]
+    results   = await score_jobs(user, resume.raw_text, job_dicts)
 
-    for job in jobs:
-        try:
-            result            = await client.score_job_vs_resume(resume.raw_text, job.to_dict())
-            job.ats_score     = result.get("overall_score", 0)
-            job.ats_breakdown = result
-            if (job.ats_score or 0) >= 90:
-                qualifying.append(job)
-        except Exception:
-            job.ats_score = 0
-
-    qualifying.sort(key=lambda j: j.ats_score or 0, reverse=True)
-
-    # Save qualifying jobs to DB
+    # Save the scored jobs (best first) to DB; unscored ones aren't returned
     saved = []
-    for job in qualifying:
-        job_dict       = job.to_dict()
+    for r in results:
+        if r.match_score is None:
+            continue
+        job_dict       = apply_result(job_dicts[r.job_index], r)
         job_dict["id"] = await _save_job(job_dict, user, db)
         saved.append(job_dict)
 
     return {
         "total_fetched": len(jobs),
-        "qualifying":    len(qualifying),
-        "min_score":     90,
+        "scored":        len(saved),
+        "rerank_top_k":  settings.MATCH_RERANK_TOP_K,
         "jobs":          saved,
         "tier_info":     get_tier_info(user),
     }
@@ -166,31 +158,25 @@ async def score_manual_job(
     }
 
     await check_and_increment(user, OpCategory.JOB, db)
-    client    = get_ai_client(user)
-    result    = await client.score_job_vs_resume(resume.raw_text, job_dict)
-    job_dict["ats_score"]     = result.get("overall_score", 0)
-    job_dict["ats_breakdown"] = result
-    job_dict["id"]            = await _save_job(job_dict, user, db)
+    [result] = await score_jobs(user, resume.raw_text, [job_dict], top_k=1)
+    apply_result(job_dict, result)
+    job_dict["id"] = await _save_job(job_dict, user, db)
 
-    return {
-        **job_dict,
-        "qualifies": (job_dict["ats_score"] or 0) >= 90,
-        "tier_info": get_tier_info(user),
-    }
+    return {**job_dict, "tier_info": get_tier_info(user)}
 
 
 # ── GET /jobs/list ────────────────────────────────────────────
 @router.get("/list")
 async def list_jobs(
-    min_score: float = 90,
+    min_score: float = 0,
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
     from models.models import Job
     result = await db.execute(
         select(Job)
-        .where(Job.user_id == user.id, Job.ats_score >= min_score)
-        .order_by(Job.ats_score.desc())
+        .where(Job.user_id == user.id, Job.match_score >= min_score)
+        .order_by(Job.match_score.desc())
     )
     jobs = result.scalars().all()
     return [
@@ -202,8 +188,8 @@ async def list_jobs(
             "is_remote":    j.is_remote,
             "salary_min":   j.salary_min,
             "salary_max":   j.salary_max,
-            "ats_score":    j.ats_score,
-            "ats_breakdown":j.ats_breakdown,
+            "match_score":   j.match_score,
+            "match_details": j.match_details,
             "apply_url":    j.apply_url,
             "source":       j.source,
             "posted_at":    j.posted_at.isoformat() if j.posted_at else None,

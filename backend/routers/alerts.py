@@ -130,6 +130,7 @@ async def run_alert_now(
     from models.models import JobAlert, Resume
     from services.job_fetcher import fetch_all_jobs
     from services.ai.router import get_ai_client
+    from services.matcher import apply_result, score_jobs
     import resend
     from config import settings
 
@@ -148,35 +149,26 @@ async def run_alert_now(
     if not resume or not resume.raw_text:
         raise HTTPException(status_code=400, detail="Upload a résumé first.")
 
-    # Fetch + score jobs
+    # Fetch + score jobs (embedding rank, LLM rerank of the top K)
     jobs      = await fetch_all_jobs(alert.keywords, alert.location or "")
     client    = get_ai_client(user)
-    qualifying = []
-    for job in jobs[:30]:  # cap at 30 to control cost
-        try:
-            score_result = await client.score_job_vs_resume(resume.raw_text, job.to_dict())
-            job.ats_score = score_result.get("overall_score", 0)
-            if (job.ats_score or 0) >= 90:
-                qualifying.append(job)
-        except Exception:
-            pass
-
-    qualifying.sort(key=lambda j: j.ats_score or 0, reverse=True)
+    job_dicts = [j.to_dict() for j in jobs[:30]]  # cap at 30 to control cost
+    results   = await score_jobs(user, resume.raw_text, job_dicts)
+    qualifying = [apply_result(job_dicts[r.job_index], r) for r in results if r.match_score is not None]
 
     # Generate email summary
-    summary = await client.generate_alert_email_summary(
-        [j.to_dict() for j in qualifying[:10]], user.name or ""
-    )
+    summary = await client.generate_alert_email_summary(qualifying[:10], user.name or "")
 
     # Build HTML email
     job_rows = "".join(
         f"""<tr>
           <td style="padding:12px 0;border-bottom:1px solid #f1f5f9">
-            <strong>{j.title}</strong> at {j.company}<br>
-            <small style="color:#64748b">{j.location} · ATS: {int(j.ats_score or 0)}%</small>
+            <strong>{j["title"]}</strong> at {j["company"]}<br>
+            <small style="color:#64748b">{j["location"]} · Match: {j["match_score"]}/100</small><br>
+            <small style="color:#475569">{j["match_details"]["reason"]}</small>
           </td>
           <td style="padding:12px 0;border-bottom:1px solid #f1f5f9;text-align:right">
-            <a href="{j.apply_url}" style="background:#6366f1;color:white;padding:6px 14px;border-radius:6px;text-decoration:none;font-size:12px">Apply →</a>
+            <a href="{j["apply_url"]}" style="background:#6366f1;color:white;padding:6px 14px;border-radius:6px;text-decoration:none;font-size:12px">Apply →</a>
           </td>
         </tr>"""
         for j in qualifying[:10]
@@ -186,7 +178,7 @@ async def run_alert_now(
     <div style="font-family:system-ui,sans-serif;max-width:600px;margin:0 auto;padding:24px">
       <h1 style="color:#1e293b;font-size:20px">🚀 Your Daily Job Matches</h1>
       <p style="color:#475569">{summary}</p>
-      <p style="color:#64748b;font-size:14px">Found <strong>{len(qualifying)} jobs</strong> matching "{alert.keywords}" with ATS ≥ 90%</p>
+      <p style="color:#64748b;font-size:14px">Found <strong>{len(qualifying)} jobs</strong> for "{alert.keywords}", ranked by match score</p>
       <table style="width:100%;border-collapse:collapse">
         {job_rows if job_rows else '<tr><td style="padding:20px;color:#94a3b8;text-align:center">No qualifying jobs found today. Check back tomorrow!</td></tr>'}
       </table>

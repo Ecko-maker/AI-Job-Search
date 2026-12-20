@@ -124,7 +124,7 @@ export default function TrackerPage() {
                   <div key={app.id} className="bg-white border border-slate-200 rounded-xl p-3 mb-2 shadow-sm">
                     <p className="font-semibold text-slate-900 text-xs leading-tight">{app.job?.title}</p>
                     <p className="text-slate-400 text-xs mt-0.5 truncate">{app.job?.company}</p>
-                    {app.job?.ats_score && <span className="text-xs font-bold text-green-700 bg-green-50 px-1.5 py-0.5 rounded mt-1 inline-block">{Math.round(app.job.ats_score)}</span>}
+                    {app.job?.match_score != null && <span className="text-xs font-bold text-green-700 bg-green-50 px-1.5 py-0.5 rounded mt-1 inline-block" title={app.job.match_details?.reason}>{Math.round(app.job.match_score)}</span>}
                     <select
                       value={status}
                       onChange={e => handleStatusChange(app.id, e.target.value)}
@@ -169,7 +169,7 @@ export default function TrackerPage() {
             <table className="w-full text-sm">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  {["Job Title","Company","Salary","ATS","Status","Applied","Interviews","Actions"].map(h => (
+                  {["Job Title","Company","Salary","Match","Status","Applied","Interviews","Actions"].map(h => (
                     <th key={h} className="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wide">{h}</th>
                   ))}
                 </tr>
@@ -180,7 +180,7 @@ export default function TrackerPage() {
                     <td className="px-4 py-3 font-medium text-slate-900 max-w-40 truncate">{app.job?.title}</td>
                     <td className="px-4 py-3 text-slate-500 max-w-32 truncate">{app.job?.company}</td>
                     <td className="px-4 py-3 text-slate-500 text-xs">{formatSalary(app.job?.salary_min, app.job?.salary_max)}</td>
-                    <td className="px-4 py-3"><span className="font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full text-xs">{app.job?.ats_score ? Math.round(app.job.ats_score) : "—"}</span></td>
+                    <td className="px-4 py-3"><span className="font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full text-xs" title={app.job?.match_details?.reason}>{app.job?.match_score != null ? Math.round(app.job.match_score) : "—"}</span></td>
                     <td className="px-4 py-3">
                       <select value={app.status} onChange={e => handleStatusChange(app.id, e.target.value)}
                         className={cn("text-xs font-medium px-2.5 py-1 rounded-full border-0 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer", statusColor(app.status))}>

@@ -1,7 +1,7 @@
 # backend/services/ai/gemini.py
 # ─────────────────────────────────────────────────────────────
 # Google Gemini client — FREE tier AI.
-# Uses gemini-1.5-flash: fast, free, 1500 req/day.
+# Model comes from settings.GEMINI_MODEL (see config.py).
 # Supports both regular responses and streaming.
 # ─────────────────────────────────────────────────────────────
 
@@ -114,66 +114,8 @@ RÉSUMÉ:
         result = await self.call_json(prompt)
         return result if isinstance(result, dict) else {}
 
-    async def score_ats(self, raw_text: str) -> dict:
-        prompt = f"""
-You are an ATS expert. Score this résumé 0-100.
-Return ONLY valid JSON:
-{{
-  "overall_score": 0, "grade": "A|B|C|D|F",
-  "breakdown": {{
-    "contact_info":        {{"score":0,"max":10,"notes":""}},
-    "summary":             {{"score":0,"max":10,"notes":""}},
-    "experience_quality":  {{"score":0,"max":25,"notes":""}},
-    "skills_section":      {{"score":0,"max":20,"notes":""}},
-    "education":           {{"score":0,"max":10,"notes":""}},
-    "quantified_results":  {{"score":0,"max":15,"notes":""}},
-    "formatting_ats_safe": {{"score":0,"max":10,"notes":""}}
-  }},
-  "strengths": [], "weaknesses": [], "quick_wins": []
-}}
+    # ── Structured JSON calls (match rerank, checked tailoring) ─
 
-RÉSUMÉ:
-{raw_text[:12000]}"""
-        result = await self.call_json(prompt)
-        return result if isinstance(result, dict) else {"overall_score": 0, "grade": "F", "breakdown": {}, "strengths": [], "weaknesses": [], "quick_wins": []}
-
-    async def rewrite_resume(self, raw_text: str) -> AsyncGenerator[str, None]:
-        """Streaming rewrite for real-time UI updates."""
-        prompt = f"""
-You are an elite résumé writer. Rewrite this résumé for maximum ATS compatibility and impact.
-- Strong action verbs (Led, Built, Increased, Reduced)
-- Quantify achievements wherever possible
-- Plain text only — no tables, columns, or graphics
-- Clear section headers in ALL CAPS
-Return ONLY the rewritten résumé.
-
-RÉSUMÉ:
-{raw_text[:12000]}"""
-        async for chunk in self.stream(prompt):
-            yield chunk
-
-    async def score_job_vs_resume(self, resume_text: str, job: dict) -> dict:
-        prompt = f"""
-Score how well this résumé matches this job. Be strict — 90+ means genuinely strong match.
-Return ONLY valid JSON:
-{{
-  "overall_score": 0,
-  "breakdown": {{
-    "keyword_match":          {{"score":0,"max":30,"matched":[],"missing":[]}},
-    "title_alignment":        {{"score":0,"max":20,"notes":""}},
-    "experience_years":       {{"score":0,"max":20,"notes":""}},
-    "responsibility_overlap": {{"score":0,"max":20,"notes":""}},
-    "education_certs":        {{"score":0,"max":10,"notes":""}}
-  }},
-  "summary":"", "recommendation":""
-}}
-
-RÉSUMÉ:
-{resume_text[:6000]}
-
-JOB:
-Title: {job.get("title","")}
-Company: {job.get("company","")}
-Description: {job.get("description","")[:4000]}"""
-        result = await self.call_json(prompt, max_tokens=800)
-        return result if isinstance(result, dict) else {"overall_score": 0, "breakdown": {}}
+    async def complete_json(self, prompt: str, system: str) -> dict | list:
+        """One JSON-returning call; used by matching/ and tailoring/ pipelines."""
+        return await self.call_json(f"{system}\n\n{prompt}", max_tokens=8192)
