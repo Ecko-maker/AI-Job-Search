@@ -59,7 +59,7 @@ export default function AlertsPage() {
 
   return (
     <div>
-      <Header title="🔔 Job Alerts" subtitle="Get daily emails with ATS ≥ 90 job matches" />
+      <Header title="🔔 Job Alerts" subtitle="Daily emails with your top-ranked job matches and why they fit" />
       <div className="p-6 max-w-3xl space-y-6">
 
         <div className="bg-brand-50 border border-brand-200 rounded-xl p-4">

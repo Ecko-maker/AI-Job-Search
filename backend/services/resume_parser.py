@@ -48,8 +48,7 @@ async def process_resume(file_bytes: bytes, filename: str, user) -> dict:
     Full pipeline:
     1. Extract raw text
     2. Parse into structured JSON via AI
-    3. Score ATS compatibility via AI
-    Returns all results in one dict.
+    Returns both in one dict. (Match scores are per job — see services/matcher.py.)
     """
     from services.ai.router import get_ai_client
 
@@ -59,10 +58,8 @@ async def process_resume(file_bytes: bytes, filename: str, user) -> dict:
 
     client = get_ai_client(user)
     parsed = await client.parse_resume(raw_text)
-    ats    = await client.score_ats(raw_text)
 
     return {
         "raw_text": raw_text,
         "parsed":   parsed,
-        "ats":      ats,
     }

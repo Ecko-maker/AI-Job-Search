@@ -15,6 +15,16 @@ import anthropic
 from config import settings
 
 
+def _text_of(response, sep: str = "") -> str:
+    """Join only the text blocks. Current Claude models return thinking
+    blocks before the text; anthropic 0.28 parses those as TextBlock with
+    text=None, so filter on block.type rather than taking content[0]."""
+    return sep.join(
+        b.text for b in response.content
+        if getattr(b, "type", None) == "text" and isinstance(b.text, str)
+    ).strip()
+
+
 class ClaudeClient:
     """Wraps Anthropic Claude API for all AI operations."""
 
@@ -41,7 +51,7 @@ class ClaudeClient:
             system=system,
             messages=[{"role": "user", "content": user}],
         )
-        return response.content[0].text.strip()
+        return _text_of(response)
 
     async def stream(
         self,
@@ -73,8 +83,7 @@ class ClaudeClient:
             tools=[{"type": "web_search_20250305", "name": "web_search"}],
             messages=[{"role": "user", "content": user}],
         )
-        texts = [b.text for b in response.content if hasattr(b, "text")]
-        return " ".join(texts).strip()
+        return _text_of(response, sep=" ")
 
     # ── JSON helper ───────────────────────────────────────────
 
@@ -113,32 +122,11 @@ class ClaudeClient:
         result = await self.call_json(system, f"Parse:\n\n{raw_text[:12000]}")
         return result if isinstance(result, dict) else {}
 
-    async def score_ats(self, raw_text: str) -> dict:
-        system = """ATS expert. Score 0-100. Return ONLY valid JSON:
-{"overall_score":0,"grade":"",
-"breakdown":{"contact_info":{"score":0,"max":10,"notes":""},"summary":{"score":0,"max":10,"notes":""},
-"experience_quality":{"score":0,"max":25,"notes":""},"skills_section":{"score":0,"max":20,"notes":""},
-"education":{"score":0,"max":10,"notes":""},"quantified_results":{"score":0,"max":15,"notes":""},
-"formatting_ats_safe":{"score":0,"max":10,"notes":""}},
-"strengths":[],"weaknesses":[],"quick_wins":[]}"""
-        result = await self.call_json(system, f"Score:\n\n{raw_text[:12000]}")
-        return result if isinstance(result, dict) else {"overall_score": 0, "grade": "F", "breakdown": {}, "strengths": [], "weaknesses": [], "quick_wins": []}
+    # ── Structured JSON calls (match rerank, checked tailoring) ─
 
-    async def rewrite_resume(self, raw_text: str) -> AsyncGenerator[str, None]:
-        """Streaming rewrite."""
-        system = "Elite résumé writer. Rewrite for ATS + impact. Strong verbs, quantify achievements, plain text only. Return ONLY the résumé."
-        async for chunk in self.stream(system, f"Rewrite:\n\n{raw_text[:12000]}"):
-            yield chunk
-
-    async def score_job_vs_resume(self, resume_text: str, job: dict) -> dict:
-        system = """Score résumé vs job. Strict — 90+ = genuinely strong match. Return ONLY valid JSON:
-{"overall_score":0,"breakdown":{"keyword_match":{"score":0,"max":30,"matched":[],"missing":[]},
-"title_alignment":{"score":0,"max":20,"notes":""},"experience_years":{"score":0,"max":20,"notes":""},
-"responsibility_overlap":{"score":0,"max":20,"notes":""},"education_certs":{"score":0,"max":10,"notes":""}},
-"summary":"","recommendation":""}"""
-        user = f"RÉSUMÉ:\n{resume_text[:6000]}\n\nJOB:\nTitle:{job.get('title','')}\nCompany:{job.get('company','')}\n{job.get('description','')[:4000]}"
-        result = await self.call_json(system, user, max_tokens=800)
-        return result if isinstance(result, dict) else {"overall_score": 0, "breakdown": {}}
+    async def complete_json(self, prompt: str, system: str) -> dict | list:
+        """One JSON-returning call; used by matching/ and tailoring/ pipelines."""
+        return await self.call_json(system, prompt)
 
     # ── Company research (with live web search) ───────────────
 

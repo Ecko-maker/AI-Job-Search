@@ -1,0 +1,331 @@
+{
+ "dataset": {
+  "resumes": 24,
+  "jobs": 102,
+  "seed": 20261220
+ },
+ "k": {
+  "ndcg": 10,
+  "precision": 5
+ },
+ "config": {
+  "embedding_model": "gemini-embedding-001",
+  "claude_model": "claude-opus-5-5",
+  "rerank_top_k": 10
+ },
+ "methods": {
+  "keyword": {
+   "ndcg@10": 0.8683,
+   "p@5": 0.7333,
+   "p@5_ceiling": 0.9083,
+   "seconds": 0.1,
+   "per_query": [
+    {
+     "resume": "res-backend-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9203750722196226,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-backend-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9889862117872725,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-frontend-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.6592563502458646,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-frontend-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9719563639125237,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-mobile-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.6272964262453914,
+     "p@5": 0.4
+    },
+    {
+     "resume": "res-mobile-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9635530001610917,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-data_eng-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.8780045055221994,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-data_eng-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.8032603506335545,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-analyst-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.7649440631349705,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-analyst-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9703722045282273,
+     "p@5": 1.0
+    },
+    {
+     "resume": "res-ml-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9641128420896559,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-ml-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9239539071401105,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-devops-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9149863327010616,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-devops-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.8400237012036836,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-security-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9347243925762879,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-security-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.7623570529727764,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-qa-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.932379659238809,
+     "p@5": 1.0
+    },
+    {
+     "resume": "res-qa-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.7205739795846253,
+     "p@5": 0.4
+    },
+    {
+     "resume": "res-pm-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9772045055963223,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-pm-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9375020245846394,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-design-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.986964505637418,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-design-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9076232966000994,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-marketing-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.7825546773197588,
+     "p@5": 1.0
+    },
+    {
+     "resume": "res-marketing-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.7071108973083269,
+     "p@5": 0.6
+    }
+   ]
+  },
+  "lexical": {
+   "ndcg@10": 0.8812,
+   "p@5": 0.7,
+   "p@5_ceiling": 0.9083,
+   "seconds": 0.2,
+   "per_query": [
+    {
+     "resume": "res-backend-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.8795981297062142,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-backend-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9556034087617379,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-frontend-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.8091424396607318,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-frontend-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9509936664978543,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-mobile-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.8589603820244169,
+     "p@5": 0.4
+    },
+    {
+     "resume": "res-mobile-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.7915299089734208,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-data_eng-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.8731924002455864,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-data_eng-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.986964505637418,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-analyst-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.7358034155126573,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-analyst-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9540192493774415,
+     "p@5": 1.0
+    },
+    {
+     "resume": "res-ml-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9889862117872725,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-ml-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.8617491858880425,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-devops-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9557066350029457,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-devops-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9495760067597759,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-security-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.8821958747692109,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-security-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.7650086022559298,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-qa-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.8078992945551788,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-qa-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.8234693923455458,
+     "p@5": 0.4
+    },
+    {
+     "resume": "res-pm-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9794117835070988,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-pm-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9375020245846394,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-design-1",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.9643168046544449,
+     "p@5": 0.8
+    },
+    {
+     "resume": "res-design-3",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.9768238574095329,
+     "p@5": 0.6
+    },
+    {
+     "resume": "res-marketing-2",
+     "p@5_ceiling": 1.0,
+     "ndcg@10": 0.7982417209654943,
+     "p@5": 1.0
+    },
+    {
+     "resume": "res-marketing-0",
+     "p@5_ceiling": 0.8,
+     "ndcg@10": 0.6622181753747858,
+     "p@5": 0.2
+    }
+   ]
+  },
+  "embedding": {
+   "skipped": "needs GEMINI_API_KEY"
+  },
+  "embedding+rerank": {
+   "skipped": "needs GEMINI_API_KEY and ANTHROPIC_API_KEY"
+  },
+  "lexical+rerank": {
+   "skipped": "needs ANTHROPIC_API_KEY"
+  }
+ }
+}

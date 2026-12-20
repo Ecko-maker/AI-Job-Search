@@ -1,20 +1,24 @@
 // frontend/app/page.tsx — Marketing landing page
 import Link from "next/link";
+import { EXPERIMENTAL_ENABLED } from "@/lib/features";
 
-const features = [
-  { icon: "📄", name: "Résumé Intelligence",  desc: "Parse, ATS score, rewrite & tailor your résumé with AI",         badge: null },
-  { icon: "🔍", name: "Job Hunter",            desc: "Only shows jobs where your ATS score is 90 or above",             badge: null },
-  { icon: "🎯", name: "Interview Prep",        desc: "Questions, STAR answers, mock interview & thank-you letters",     badge: null },
+// Core features first; experimental ones only appear when the flag is on.
+const allFeatures = [
+  { icon: "🔍", name: "Job Matching",          desc: "Embedding retrieval + LLM rerank. Every match score comes with the reason behind it", badge: "Core" },
+  { icon: "🎯", name: "Checked Tailoring",     desc: "Tailor to a job ad; any line adding a skill, title, number or date you didn't write is blocked", badge: "Core" },
+  { icon: "📏", name: "Measured, not promised", desc: "Ranking eval (NDCG@10, P@5 vs keyword baseline) and a fabrication eval targeting 0 invented claims", badge: "Core" },
+  { icon: "📄", name: "Résumé Parsing",        desc: "Upload PDF or DOCX and get structured skills and experience",    badge: null },
+  { icon: "🎤", name: "Interview Prep",        desc: "Questions, STAR answers, mock interview & thank-you letters",     badge: null },
   { icon: "🏢", name: "Company Research",      desc: "Culture, news, red flags & interview talking points",             badge: null },
-  { icon: "💼", name: "LinkedIn Optimizer",    desc: "Rewrite your profile for maximum recruiter visibility",           badge: "New" },
-  { icon: "💰", name: "Salary Negotiation",    desc: "Analyse offers and get word-for-word negotiation scripts",        badge: "New" },
-  { icon: "📧", name: "Cold Email Generator",  desc: "Personalised outreach emails that get replies",                   badge: "New" },
-  { icon: "🔔", name: "Job Alerts",            desc: "Daily email with ATS ≥ 90 matches straight to your inbox",       badge: "New" },
-  { icon: "🤝", name: "Referral Finder",       desc: "Find mutual connections and get referral outreach scripts",       badge: "New" },
   { icon: "🗂️", name: "Application Tracker",  desc: "Kanban board for every job you apply to",                         badge: null },
   { icon: "📊", name: "Analytics Dashboard",   desc: "Response rates, skills gap, and job search performance",          badge: null },
-  { icon: "💌", name: "Thank You Letters",     desc: "3 personalised versions sent within 24 hours of every interview", badge: "New" },
+  { icon: "💼", name: "LinkedIn Optimizer",    desc: "Rewrite your profile for recruiter visibility",                   badge: "Experimental", experimental: true },
+  { icon: "💰", name: "Salary Negotiation",    desc: "Analyse offers and draft negotiation scripts",                    badge: "Experimental", experimental: true },
+  { icon: "📧", name: "Cold Email Generator",  desc: "Personalised outreach emails",                                    badge: "Experimental", experimental: true },
+  { icon: "🔔", name: "Job Alerts",            desc: "Daily email with your top-ranked matches",                        badge: "Experimental", experimental: true },
+  { icon: "🤝", name: "Referral Finder",       desc: "Referral outreach scripts",                                       badge: "Experimental", experimental: true },
 ];
+const features = allFeatures.filter((f) => EXPERIMENTAL_ENABLED || !f.experimental);
 
 const tiers = [
   {
@@ -25,27 +29,27 @@ const tiers = [
     ai:      "Google Gemini AI",
     color:   "border-green-200 bg-green-50",
     btnColor:"bg-green-600 hover:bg-green-700",
-    perks:   ["All 12 features included", "Gemini AI (good quality)", "No credit card needed", "No time limit"],
+    perks:   ["Matching + checked tailoring", "Gemini AI", "No credit card needed", "No time limit"],
   },
   {
     name:    "Premium",
     icon:    "⭐",
     price:   "$0",
     period:  "for now",
-    ai:      "Claude Sonnet AI",
+    ai:      "Claude AI",
     color:   "border-amber-200 bg-amber-50",
     btnColor:"bg-amber-600 hover:bg-amber-700",
-    perks:   ["All 12 features included", "Claude AI (excellent quality)", "Live web search in research", "Real-time salary data"],
+    perks:   ["Matching + checked tailoring", "Claude AI", "Live web search in research"],
   },
   {
     name:    "Own Key",
     icon:    "🔑",
     price:   "~$0.30",
     period:  "per session",
-    ai:      "Claude Sonnet AI",
+    ai:      "Claude AI",
     color:   "border-purple-200 bg-purple-50",
     btnColor:"bg-purple-600 hover:bg-purple-700",
-    perks:   ["All 12 features included", "Unlimited usage", "Your Anthropic key", "Pay only what you use"],
+    perks:   ["Matching + checked tailoring", "Unlimited usage", "Your Anthropic key", "Pay only what you use"],
   },
 ];
 
@@ -86,8 +90,8 @@ export default function LandingPage() {
             </span>
           </h1>
           <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Résumé intelligence, ATS-filtered job matching, interview prep, company research,
-            salary negotiation, and 12 more features — all powered by AI.
+            Job matching that explains every score, and résumé tailoring that checks its own work:
+            every tailored line traces back to your résumé, and invented claims are blocked.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/auth/signup" className="bg-brand-500 hover:bg-brand-400 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-colors shadow-lg shadow-brand-500/25">
@@ -108,7 +112,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl font-bold text-slate-900 mb-4">Everything you need to land your next job</h2>
-            <p className="text-slate-500 text-lg">12 AI-powered features. One platform. Zero cost to start.</p>
+            <p className="text-slate-500 text-lg">Matching and tailoring that check their own work.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {features.map((f) => (

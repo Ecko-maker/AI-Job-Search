@@ -78,8 +78,8 @@ export default function SettingsPage() {
               <p className={cn("font-bold text-lg", tier.color)}>{tier.label}</p>
               <p className="text-sm text-slate-500 mt-0.5">
                 {user?.tier === "free"    && "Powered by Google Gemini · Good quality · Free forever"}
-                {user?.tier === "premium" && "Powered by Claude Sonnet · Excellent quality · Your key used"}
-                {user?.tier === "own_key" && "Powered by Claude Sonnet · Your Anthropic key · Unlimited"}
+                {user?.tier === "premium" && "Powered by Claude · Excellent quality · Your key used"}
+                {user?.tier === "own_key" && "Powered by Claude · Your Anthropic key · Unlimited"}
               </p>
             </div>
             {user?.has_own_key && (
@@ -122,9 +122,9 @@ export default function SettingsPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="font-bold text-amber-800">⭐ Premium — Claude AI</p>
-                  <p className="text-sm text-amber-700 mt-1">Switch to Claude Sonnet for better results, live web search, and real-time salary data. Free for now.</p>
+                  <p className="text-sm text-amber-700 mt-1">Switch to Claude for better results and live web search. Free for now.</p>
                   <ul className="mt-2 space-y-1">
-                    {["More accurate ATS scoring","Live web search for company research","Real-time salary market data","More nuanced interview prep"].map(f => (
+                    {["Claude reranks job matches","Live web search for company research","Claude tailors your résumé (still checked)","More nuanced interview prep"].map(f => (
                       <li key={f} className="text-xs text-amber-700 flex items-center gap-1.5"><span className="text-amber-500">✓</span>{f}</li>
                     ))}
                   </ul>
@@ -184,11 +184,10 @@ export default function SettingsPage() {
               </thead>
               <tbody>
                 {[
-                  ["AI Provider",          "Gemini Flash","Claude Sonnet","Claude Sonnet"],
+                  ["AI Provider",          "Gemini","Claude","Claude"],
                   ["Daily Résumé Ops",     "5/day",       "10/day",       "Unlimited"],
                   ["Daily Job Scoring",    "10/day",      "20/day",       "Unlimited"],
                   ["Live Web Search",      "❌",           "✅",            "✅"],
-                  ["Real-time Salary Data","❌",           "✅",            "✅"],
                   ["Cost to you",          "$0",          "$0 (for now)", "~$0.30/session"],
                 ].map(([feature,...values]) => (
                   <tr key={feature as string} className="border-b border-slate-50">

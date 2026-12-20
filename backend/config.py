@@ -13,7 +13,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        # Resolve relative to this file so both entry points (backend/main.py
+        # run from backend/, backend/spec_main.py run from the repo root)
+        # read the same backend/.env.
+        env_file=str(Path(__file__).resolve().parent / ".env"),
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
@@ -25,6 +28,10 @@ class Settings(BaseSettings):
     APP_ENV:         str  = "development"   # development | staging | production
     DEBUG:           bool = True
     API_PREFIX:      str  = "/api/v1"
+
+    # Experimental features (salary, LinkedIn, cold email, referrals, alerts,
+    # cover letter, gap analysis): not evaluated or checked. Off by default.
+    ENABLE_EXPERIMENTAL: bool = False
 
     # ── Security ──────────────────────────────────────────────
     SECRET_KEY:      str  = "change-this-secret-key-in-production-min-32-chars"
@@ -48,15 +55,26 @@ class Settings(BaseSettings):
     # ── Redis (Upstash) ───────────────────────────────────────
     REDIS_URL:       str  = "redis://localhost:6379"
 
+    # ── AI model names ────────────────────────────────────────
+    # The ONLY place model names live. Override via GEMINI_MODEL /
+    # CLAUDE_MODEL env vars; nothing else in the codebase may hard-code one.
+
     # ── AI — Free Tier (Gemini) ───────────────────────────────
     GEMINI_API_KEY:  str  = ""
-    GEMINI_MODEL:    str  = "gemini-1.5-flash"
+    GEMINI_MODEL:    str  = "gemini-3.5-flash-lite"   # stable; most generous free-tier quota
 
     # ── AI — Premium Tier (Claude — YOUR key) ─────────────────
     # This is YOUR Anthropic key for Mode 2 (premium users)
     ANTHROPIC_API_KEY:  str = ""
-    CLAUDE_MODEL:       str = "claude-sonnet-4-20250514"
-    CLAUDE_MAX_TOKENS:  int = 4096
+    CLAUDE_MODEL:       str = "claude-opus-5-5"
+    CLAUDE_MAX_TOKENS:  int = 16000   # thinking tokens count toward this on current models
+
+    # ── Match scoring (embeddings + LLM rerank) ───────────────
+    # Embeddings use the server's Gemini key for every tier (Anthropic has no
+    # embeddings endpoint). Without GEMINI_API_KEY the matcher falls back to
+    # local TF-IDF and labels results "lexical-tfidf".
+    EMBEDDING_MODEL:     str = "gemini-embedding-001"
+    MATCH_RERANK_TOP_K:  int = 10    # jobs per search sent to the LLM for score + reason
 
     # ── Daily limits for Mode 2 (premium on your key) ─────────
     PREMIUM_DAILY_RESUME_OPS:  int = 10

@@ -8,21 +8,23 @@ import { useTrackerStore } from "@/lib/store";
 import { authApi, trackerApi } from "@/lib/api";
 import { cn, statusColor, formatDate, tierLabel } from "@/lib/utils";
 import { toast } from "sonner";
+import { EXPERIMENTAL_ENABLED } from "@/lib/features";
 
-const quickActions = [
-  { href: "/dashboard/resume",     icon: "📄", label: "Upload Résumé",       desc: "Parse & ATS score"         },
-  { href: "/dashboard/jobs",       icon: "🔍", label: "Search Jobs",          desc: "ATS ≥ 90 matches only"    },
+const allQuickActions: { href: string; icon: string; label: string; desc: string; experimental?: boolean }[] = [
+  { href: "/dashboard/resume",     icon: "📄", label: "Upload Résumé",       desc: "Parse, rewrite & tailor"   },
+  { href: "/dashboard/jobs",       icon: "🔍", label: "Search Jobs",          desc: "Ranked matches + reasons"  },
   { href: "/dashboard/interview",  icon: "🎯", label: "Interview Prep",       desc: "Questions & STAR answers"  },
   { href: "/dashboard/research",   icon: "🏢", label: "Research Company",     desc: "Culture, news & red flags" },
-  { href: "/dashboard/linkedin",   icon: "💼", label: "LinkedIn Optimizer",   desc: "Boost recruiter visibility"},
-  { href: "/dashboard/salary",     icon: "💰", label: "Salary Negotiation",   desc: "Analyse your offer"        },
-  { href: "/dashboard/cold-email", icon: "📧", label: "Cold Email",           desc: "Outreach generator"        },
-  { href: "/dashboard/alerts",     icon: "🔔", label: "Job Alerts",           desc: "Daily email matches"       },
-  { href: "/dashboard/referrals",  icon: "🤝", label: "Referral Finder",      desc: "Get warm introductions"    },
+  { href: "/dashboard/linkedin",   icon: "💼", label: "LinkedIn Optimizer",   desc: "Boost recruiter visibility", experimental: true },
+  { href: "/dashboard/salary",     icon: "💰", label: "Salary Negotiation",   desc: "Analyse your offer"        , experimental: true },
+  { href: "/dashboard/cold-email", icon: "📧", label: "Cold Email",           desc: "Outreach generator"        , experimental: true },
+  { href: "/dashboard/alerts",     icon: "🔔", label: "Job Alerts",           desc: "Daily email matches"       , experimental: true },
+  { href: "/dashboard/referrals",  icon: "🤝", label: "Referral Finder",      desc: "Get warm introductions"    , experimental: true },
   { href: "/dashboard/tracker",    icon: "🗂️", label: "Application Tracker",  desc: "Kanban board"              },
   { href: "/dashboard/analytics",  icon: "📊", label: "Analytics",            desc: "Response rates & gaps"     },
   { href: "/dashboard/settings",   icon: "⚙️", label: "Settings & AI Tier",   desc: "Upgrade for Claude AI"     },
 ];
+const quickActions = allQuickActions.filter((a) => EXPERIMENTAL_ENABLED || !a.experimental);
 
 const statusEmoji: Record<string, string> = {
   saved: "📌", applied: "📤", interview: "🎯",
@@ -85,7 +87,7 @@ export default function DashboardPage() {
             <div>
               <p className="font-bold text-lg">🆓 You&apos;re on the Free tier — Gemini AI</p>
               <p className="text-brand-100 text-sm mt-0.5">
-                Upgrade to Premium for Claude AI — better results, live web search, real-time salary data.
+                Upgrade to Premium for Claude AI — better results and live web search.
               </p>
             </div>
             <Link href="/dashboard/settings"
@@ -99,7 +101,7 @@ export default function DashboardPage() {
             <span className="text-3xl">⭐</span>
             <div>
               <p className="font-bold">Premium — Claude AI Active</p>
-              <p className="text-amber-100 text-sm">You have access to Claude Sonnet for all features.</p>
+              <p className="text-amber-100 text-sm">You have access to Claude for all features.</p>
             </div>
           </div>
         )}
@@ -177,9 +179,9 @@ export default function DashboardPage() {
                     <p className="text-xs text-slate-400 truncate">{app.job?.company ?? "—"}</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    {app.job?.ats_score && (
-                      <span className="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">
-                        {Math.round(app.job.ats_score)}
+                    {app.job?.match_score != null && (
+                      <span className="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full" title={app.job.match_details?.reason}>
+                        {Math.round(app.job.match_score)}
                       </span>
                     )}
                     <span className={cn("text-xs font-medium px-2.5 py-1 rounded-full", statusColor(app.status))}>

@@ -65,20 +65,48 @@ export interface TokenResponse {
 export interface Resume {
   id:            string;
   filename:      string;
-  ats_score:     number | null;
-  ats_breakdown: ATSBreakdown | null;
   parsed_json:   ParsedResume | null;
   is_active:     boolean;
   created_at:    string;
 }
 
-export interface ATSBreakdown {
-  overall_score: number;
-  grade:         string;
-  breakdown:     Record<string, { score: number; max: number; notes: string }>;
-  strengths:     string[];
-  weaknesses:    string[];
-  quick_wins:    string[];
+// Checked tailoring — see backend/tailoring/checker.py.
+export interface TailorIssue {
+  kind:   "unmapped" | "number" | "date" | "skill" | "title" | "term";
+  value:  string;
+  detail: string;
+}
+
+export interface TailoredLine {
+  index:       number;
+  text:        string;     // as the LLM wrote it
+  cited:       number[];   // source line ids the LLM cited
+  mapped:      number[];   // source line ids the checker used
+  auto_mapped: boolean;
+  support:     number;
+  issues:      TailorIssue[];
+  status:      "approved" | "blocked";
+  source_text: string[];
+}
+
+export interface TailorReport {
+  lines:          TailoredLine[];
+  approved_count: number;
+  blocked_count:  number;
+  final_text:     string;  // approved lines + original text in place of blocked ones
+}
+
+// One per scored job — see backend/matching/scoring.py MatchResult.
+export interface MatchDetails {
+  match_score:          number | null;  // 0-100 from LLM rerank; null if not reranked
+  reason:               string;         // why this score (always present)
+  embedding_similarity: number;
+  embedding_rank:       number;
+  llm_score:            number | null;
+  matched_skills:       string[];
+  missing_skills:       string[];
+  method:               "embedding+llm_rerank" | "embedding_only" | "not_reranked";
+  embedder:             string;
 }
 
 export interface ParsedResume {
@@ -103,8 +131,8 @@ export interface Job {
   description:    string;
   apply_url:      string;
   posted_at:      string | null;
-  ats_score:      number | null;
-  ats_breakdown:  Record<string, any> | null;
+  match_score:    number | null;
+  match_details:  MatchDetails | null;
   source:         string;
 }
 
@@ -163,7 +191,7 @@ export const resumeApi = {
   upload: (file: File) => {
     const form = new FormData();
     form.append("file", file);
-    return axiosInstance.post<{ resume_id: string; parsed: ParsedResume; ats: ATSBreakdown }>(
+    return axiosInstance.post<{ resume_id: string; parsed: ParsedResume }>(
       "/resume/upload", form, { headers: { "Content-Type": "multipart/form-data" } }
     );
   },
@@ -174,11 +202,11 @@ export const resumeApi = {
   get: (id: string) =>
     axiosInstance.get<Resume>(`/resume/${id}`),
 
-  rewrite: (resume_id: string) =>
-    axiosInstance.post("/resume/rewrite", { resume_id }),
+  rewrite: (resume_id: string, target_role = "") =>
+    axiosInstance.post<TailorReport>("/resume/rewrite", { resume_id, target_role }),
 
   tailor: (resume_id: string, job_description: string) =>
-    axiosInstance.post("/resume/tailor", { resume_id, job_description }),
+    axiosInstance.post<TailorReport>("/resume/tailor", { resume_id, job_description }),
 
   coverLetter: (resume_id: string, job_description: string, company?: string, title?: string) =>
     axiosInstance.post("/resume/cover-letter", { resume_id, job_description, company, title }),
@@ -187,7 +215,7 @@ export const resumeApi = {
     axiosInstance.post("/resume/gap-analysis", { resume_id, job_description }),
 
   improveBullets: (bullets: string[]) =>
-    axiosInstance.post("/resume/improve-bullets", { bullets }),
+    axiosInstance.post<TailorReport>("/resume/improve-bullets", { bullets }),
 
   formatAts: (resume_id: string) =>
     axiosInstance.post("/resume/format-ats", { resume_id }),
@@ -200,7 +228,7 @@ export const resumeApi = {
 // ── Jobs API ──────────────────────────────────────────────────
 export const jobsApi = {
   search: (keywords: string, location?: string, sources?: string[]) =>
-    axiosInstance.post<{ total_fetched: number; qualifying: number; jobs: Job[] }>(
+    axiosInstance.post<{ total_fetched: number; scored: number; rerank_top_k: number; jobs: Job[] }>(
       "/jobs/search", { keywords, location, include_sources: sources }
     ),
 

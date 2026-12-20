@@ -4,8 +4,10 @@
 # Automatically selects the right AI client based on user tier:
 #
 #   FREE tier    → Google Gemini  (your free key)
-#   PREMIUM tier → Claude Sonnet  (your paid key)
-#   OWN_KEY tier → Claude Sonnet  (user's own key)
+#   PREMIUM tier → Claude  (your paid key)
+#   OWN_KEY tier → Claude  (user's own key)
+#
+# Model names come from settings.GEMINI_MODEL / settings.CLAUDE_MODEL.
 #
 # Every service imports get_ai_client() and never needs to
 # know which AI is actually running.

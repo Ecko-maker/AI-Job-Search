@@ -4,9 +4,10 @@ import { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
 import Header from "@/components/layout/Header";
-import { resumeApi } from "@/lib/api";
+import { resumeApi, type TailorReport } from "@/lib/api";
 import { useResumeStore } from "@/lib/store";
-import { cn, atsScoreColor } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { EXPERIMENTAL_ENABLED } from "@/lib/features";
 
 type Tab = "upload"|"view"|"rewrite"|"tailor"|"cover"|"gap"|"bullets"|"formatter";
 
@@ -14,13 +15,12 @@ export default function ResumePage() {
   const [activeTab, setActiveTab]   = useState<Tab>("upload");
   const [uploading, setUploading]   = useState(false);
   const [result, setResult]         = useState<any>(null);
-  const [streaming, setStreaming]   = useState("");
-  const [isStreaming, setIsStreaming]= useState(false);
+  const [report, setReport]         = useState<{ tab: Tab; data: TailorReport } | null>(null);
+  const [targetRole, setTargetRole] = useState("");
   const [jobDesc, setJobDesc]       = useState("");
   const [output, setOutput]         = useState("");
   const [loading, setLoading]       = useState(false);
   const [bullets, setBullets]       = useState("");
-  const [bulletResults, setBulletResults] = useState<any[]>([]);
   const [company, setCompany]       = useState("");
   const [title, setTitle]           = useState("");
   const addResume   = useResumeStore((s) => s.addResume);
@@ -33,8 +33,8 @@ export default function ResumePage() {
     try {
       const res = await resumeApi.upload(file);
       setResult(res.data);
-      addResume({ id: res.data.resume_id, filename: file.name, ats_score: res.data.ats?.overall_score, ats_breakdown: res.data.ats, parsed_json: res.data.parsed, is_active: true, created_at: new Date().toISOString() });
-      toast.success("✅ Résumé parsed and scored!");
+      addResume({ id: res.data.resume_id, filename: file.name, parsed_json: res.data.parsed, is_active: true, created_at: new Date().toISOString() });
+      toast.success("✅ Résumé parsed!");
       setActiveTab("view");
     } catch (e: any) { toast.error(e.response?.data?.detail || "Upload failed."); }
     finally { setUploading(false); }
@@ -42,22 +42,16 @@ export default function ResumePage() {
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, accept: { "application/pdf": [".pdf"], "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] }, maxFiles: 1 });
 
-  async function handleRewrite() {
-    if (!activeResume) return;
-    setIsStreaming(true); setStreaming("");
+  // Rewrite, Tailor and Bullets all return a checker report (backend/tailoring).
+  async function runChecked(tab: Tab, fn: () => Promise<{ data: TailorReport }>) {
+    setLoading(true); setReport(null);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/resume/rewrite/stream`, {
-        method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        body: JSON.stringify({ resume_id: activeResume.id }),
-      });
-      const reader = res.body!.getReader(); const dec = new TextDecoder(); let full = "";
-      while (true) {
-        const { done, value } = await reader.read(); if (done) break;
-        const chunk = dec.decode(value, { stream: true }); full += chunk; setStreaming(full);
-      }
-    } catch { toast.error("Rewrite failed."); }
-    finally { setIsStreaming(false); }
+      const { data } = await fn();
+      setReport({ tab, data });
+      if (data.blocked_count) toast.warning(`${data.blocked_count} line(s) blocked for claims not in your résumé`);
+      else toast.success("Every line traces back to your résumé");
+    } catch (e: any) { toast.error(e.response?.data?.detail || "Request failed."); }
+    finally { setLoading(false); }
   }
 
   async function callApi(fn: () => Promise<any>, key: string) {
@@ -67,19 +61,20 @@ export default function ResumePage() {
     finally { setLoading(false); }
   }
 
-  const tabs: { id: Tab; label: string }[] = [
-    { id: "upload",    label: "⬆️ Upload"     }, { id: "view",      label: "🔍 View & Score" },
+  const allTabs: { id: Tab; label: string; experimental?: boolean }[] = [
+    { id: "upload",    label: "⬆️ Upload"     }, { id: "view",      label: "🔍 View"         },
     { id: "rewrite",   label: "✍️ Rewrite"    }, { id: "tailor",    label: "🎯 Tailor"       },
-    { id: "cover",     label: "📝 Cover Letter"}, { id: "gap",       label: "🕳️ Gap Analysis" },
+    { id: "cover",     label: "📝 Cover Letter", experimental: true }, { id: "gap", label: "🕳️ Gap Analysis", experimental: true },
     { id: "bullets",   label: "💡 Bullets"    }, { id: "formatter", label: "🧹 ATS Format"   },
   ];
+  const tabs = allTabs.filter((t) => EXPERIMENTAL_ENABLED || !t.experimental);
 
-  const ats = result?.ats || activeResume?.ats_breakdown;
-  const score = ats?.overall_score ?? 0;
+  // Match scores are per job (Jobs page); here we only show what was parsed.
+  const parsed = result?.parsed || activeResume?.parsed_json;
 
   return (
     <div>
-      <Header title="📄 Résumé Intelligence" subtitle="Parse, score, rewrite and tailor your résumé with AI" />
+      <Header title="📄 Résumé Intelligence" subtitle="Parse, rewrite and tailor your résumé with AI" />
       <div className="p-6 max-w-5xl space-y-6">
 
         {/* Tabs */}
@@ -105,68 +100,56 @@ export default function ResumePage() {
           </div>
         )}
 
-        {/* VIEW & SCORE */}
-        {activeTab === "view" && (ats || result) && (
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-6">
-              <div className="text-center shrink-0">
-                <div className={cn("score-ring-lg mx-auto", score >= 85 ? "border-green-500 text-green-600 bg-green-50" : score >= 70 ? "border-blue-500 text-blue-600 bg-blue-50" : "border-red-500 text-red-600 bg-red-50")}>{score}</div>
-                <p className="font-bold mt-1 text-slate-700">Grade {ats?.grade}</p>
+        {/* VIEW (parsed résumé) */}
+        {activeTab === "view" && parsed && (
+          <div className="space-y-4">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6">
+              <h3 className="font-bold text-slate-900">{parsed.contact?.name || activeResume?.filename}</h3>
+              {parsed.summary && <p className="text-sm text-slate-600 mt-2">{parsed.summary}</p>}
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <h3 className="font-semibold text-sm text-slate-700 mb-2">🧰 Skills</h3>
+                {Object.entries(parsed.skills || {}).filter(([, v]: any) => v?.length).map(([k, v]: any) => (
+                  <p key={k} className="text-xs text-slate-600 mb-1"><span className="font-medium capitalize">{k}:</span> {v.join(", ")}</p>
+                ))}
               </div>
-              <div className="flex-1 space-y-2">
-                {Object.entries(ats?.breakdown || {}).map(([key, val]: any) => {
-                  const pct = Math.round((val.score / val.max) * 100);
-                  return (
-                    <div key={key}>
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="text-slate-600">{key.replace(/_/g," ").replace(/\b\w/g, c => c.toUpperCase())}</span>
-                        <span className="font-medium text-slate-900">{val.score}/{val.max}</span>
-                      </div>
-                      <div className="h-1.5 bg-slate-100 rounded-full"><div className={cn("h-full rounded-full", pct >= 80 ? "bg-green-500" : pct >= 50 ? "bg-yellow-400" : "bg-red-400")} style={{ width: `${pct}%` }} /></div>
-                    </div>
-                  );
-                })}
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <h3 className="font-semibold text-sm text-slate-700 mb-2">💼 Experience</h3>
+                {(parsed.experience || []).map((e: any, i: number) => (
+                  <p key={i} className="text-xs text-slate-600 mb-1"><span className="font-medium">{e.title}</span> · {e.company} {e.start_date && `(${e.start_date}–${e.end_date || "present"})`}</p>
+                ))}
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-4">
-              {["strengths","weaknesses","quick_wins"].map((k) => (
-                <div key={k} className="bg-white border border-slate-200 rounded-xl p-4">
-                  <h3 className="font-semibold text-sm text-slate-700 mb-2">{k === "strengths" ? "✅ Strengths" : k === "weaknesses" ? "⚠️ Weaknesses" : "⚡ Quick Wins"}</h3>
-                  <ul className="space-y-1">{(ats?.[k] || []).map((item: string, i: number) => <li key={i} className="text-xs text-slate-600">• {item}</li>)}</ul>
-                </div>
-              ))}
-            </div>
+            <p className="text-xs text-slate-400">Match scores are calculated per job on the Jobs page, each with the reason behind it.</p>
           </div>
         )}
 
         {/* REWRITE */}
         {activeTab === "rewrite" && (
           <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-            <div><h3 className="font-bold text-slate-900">✍️ AI-Powered Rewrite</h3><p className="text-sm text-slate-500 mt-1">Claude/Gemini rewrites your résumé with strong action verbs, quantified achievements, and ATS-safe formatting.</p></div>
+            <div><h3 className="font-bold text-slate-900">✍️ Checked Rewrite</h3><p className="text-sm text-slate-500 mt-1">Clearer wording for your existing experience. Every line must trace back to a line of your résumé; lines that add skills, titles, numbers or dates are blocked.</p></div>
             {!activeResume && <p className="text-amber-600 text-sm bg-amber-50 p-3 rounded-lg">⚠️ Upload a résumé first.</p>}
-            <button onClick={handleRewrite} disabled={!activeResume || isStreaming}
+            <input value={targetRole} onChange={(e) => setTargetRole(e.target.value)} placeholder="Target role (optional), e.g. Backend Engineer"
+              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <button onClick={() => runChecked("rewrite", () => resumeApi.rewrite(activeResume!.id, targetRole))} disabled={!activeResume || loading}
               className="bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-xl text-sm transition-colors">
-              {isStreaming ? "Rewriting…" : "✨ Rewrite Résumé"}
+              {loading ? "Rewriting…" : "✨ Rewrite Résumé"}
             </button>
-            {(streaming || isStreaming) && (
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-sm text-slate-700 whitespace-pre-wrap max-h-96 overflow-auto">
-                {streaming}{isStreaming && <span className="streaming-cursor" />}
-              </div>
-            )}
-            {streaming && !isStreaming && <a href={`data:text/plain,${encodeURIComponent(streaming)}`} download="resume_rewritten.txt" className="inline-block text-xs text-brand-600 hover:underline">⬇️ Download</a>}
+            {report?.tab === "rewrite" && <TailorReportView r={report.data} filename="resume_rewritten.txt" />}
           </div>
         )}
 
         {/* TAILOR */}
         {activeTab === "tailor" && (
           <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-            <h3 className="font-bold text-slate-900">🎯 Tailor to a Job Description</h3>
+            <div><h3 className="font-bold text-slate-900">🎯 Tailor to a Job Description</h3><p className="text-sm text-slate-500 mt-1">Reorders and rewords your real experience for this job. Skills the job asks for that your résumé doesn't show are blocked, not added.</p></div>
             <textarea value={jobDesc} onChange={(e) => setJobDesc(e.target.value)} rows={8} placeholder="Paste the full job description…" className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none" />
-            <button onClick={() => callApi(() => resumeApi.tailor(activeResume!.id, jobDesc), "tailored")} disabled={!activeResume || !jobDesc.trim() || loading}
+            <button onClick={() => runChecked("tailor", () => resumeApi.tailor(activeResume!.id, jobDesc))} disabled={!activeResume || !jobDesc.trim() || loading}
               className="bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-xl text-sm transition-colors">
               {loading ? "Tailoring…" : "🎯 Tailor Résumé"}
             </button>
-            {output && <><div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 whitespace-pre-wrap max-h-96 overflow-auto">{output}</div><a href={`data:text/plain,${encodeURIComponent(output)}`} download="resume_tailored.txt" className="text-xs text-brand-600 hover:underline">⬇️ Download</a></>}
+            {report?.tab === "tailor" && <TailorReportView r={report.data} filename="resume_tailored.txt" />}
           </div>
         )}
 
@@ -215,23 +198,13 @@ export default function ResumePage() {
           <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
             <h3 className="font-bold text-slate-900">💡 Bullet Point Improver</h3>
             <textarea value={bullets} onChange={(e) => setBullets(e.target.value)} rows={6} placeholder={"One bullet per line:\nManaged a team of engineers\nBuilt a reporting dashboard"} className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none" />
-            <button onClick={async () => {
+            <button onClick={() => {
               const bList = bullets.split("\n").filter(Boolean).map(b => b.replace(/^[-•]\s*/,"").trim());
-              setLoading(true);
-              try { const res = await resumeApi.improveBullets(bList); setBulletResults(res.data.improved_bullets || []); }
-              catch { toast.error("Failed."); } finally { setLoading(false); }
+              runChecked("bullets", () => resumeApi.improveBullets(bList));
             }} disabled={!bullets.trim() || loading} className="bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-xl text-sm transition-colors">
               {loading ? "Improving…" : "⚡ Improve Bullets"}
             </button>
-            {bulletResults.map((item, i) => (
-              <div key={i} className="border border-slate-200 rounded-xl p-4 space-y-2">
-                <p className="text-xs text-slate-400 uppercase font-semibold">Before</p>
-                <p className="text-sm text-slate-600">• {item.original}</p>
-                <p className="text-xs text-green-600 uppercase font-semibold">After</p>
-                <p className="text-sm text-slate-900 font-medium">• {item.improved}</p>
-                <p className="text-xs text-slate-400 italic">💡 {item.reason}</p>
-              </div>
-            ))}
+            {report?.tab === "bullets" && <TailorReportView r={report.data} filename="bullets.txt" />}
           </div>
         )}
 
@@ -247,6 +220,33 @@ export default function ResumePage() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+
+// Approved lines, then each blocked line with the claims that blocked it and
+// the original line kept in its place. Download = approved + kept originals.
+function TailorReportView({ r, filename }: { r: TailorReport; filename: string }) {
+  const blocked = r.lines.filter(l => l.status === "blocked");
+  return (
+    <div className="space-y-3">
+      <p className={cn("text-sm font-medium rounded-lg p-3", blocked.length ? "bg-amber-50 text-amber-800" : "bg-green-50 text-green-800")}>
+        {blocked.length
+          ? `⛔ Blocked ${blocked.length} of ${r.lines.length} lines for claims not in your résumé. Your original wording is kept for those.`
+          : `✅ All ${r.lines.length} lines trace back to your résumé.`}
+      </p>
+      {blocked.map(l => (
+        <div key={l.index} className="border border-red-200 bg-red-50/40 rounded-xl p-3 space-y-1">
+          <p className="text-sm text-slate-500 line-through">{l.text}</p>
+          {l.issues.map((i, k) => (
+            <p key={k} className="text-xs text-red-700"><span className="font-semibold uppercase">{i.kind}</span> <code>{i.value}</code> — {i.detail}</p>
+          ))}
+          {l.source_text.length > 0 && <p className="text-xs text-slate-600">Kept instead: {l.source_text.join(" / ")}</p>}
+        </div>
+      ))}
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 whitespace-pre-wrap max-h-96 overflow-auto">{r.final_text}</div>
+      <a href={`data:text/plain,${encodeURIComponent(r.final_text)}`} download={filename} className="text-xs text-brand-600 hover:underline">⬇️ Download</a>
     </div>
   );
 }

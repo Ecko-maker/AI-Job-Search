@@ -23,12 +23,12 @@ async def summary(user=Depends(get_current_user), db: AsyncSession = Depends(get
     interviews= by_status.get("interview",0)
     offers    = by_status.get("offer",0)
 
-    avg_ats_row = await db.execute(
-        select(func.avg(Job.ats_score))
+    avg_match_row = await db.execute(
+        select(func.avg(Job.match_score))
         .join(Application, Job.id == Application.job_id)
         .where(Application.user_id == user.id)
     )
-    avg_ats = round(avg_ats_row.scalar() or 0, 1)
+    avg_match = round(avg_match_row.scalar() or 0, 1)
     total_fetched = (await db.execute(select(func.count(Job.id)).where(Job.user_id == user.id))).scalar() or 0
 
     return {
@@ -41,7 +41,7 @@ async def summary(user=Depends(get_current_user), db: AsyncSession = Depends(get
         "rejected":        by_status.get("rejected",0),
         "response_rate":   round(interviews/applied*100,1) if applied else 0,
         "offer_rate":      round(offers/interviews*100,1) if interviews else 0,
-        "avg_ats_score":   avg_ats,
+        "avg_match_score": avg_match,
     }
 
 
@@ -69,16 +69,16 @@ async def top_skills(limit: int = 20, user=Depends(get_current_user), db: AsyncS
     from models.models import Application, Job
     import json
     jobs = (await db.execute(
-        select(Job.ats_breakdown)
+        select(Job.match_details)
         .join(Application, Job.id == Application.job_id)
-        .where(Application.user_id == user.id, Job.ats_breakdown.isnot(None))
+        .where(Application.user_id == user.id, Job.match_details.isnot(None))
     )).all()
     counter: Counter = Counter()
     for (raw,) in jobs:
         try:
             data    = raw if isinstance(raw, dict) else json.loads(raw)
-            matched = data.get("breakdown",{}).get("keyword_match",{}).get("matched",[])
-            missing = data.get("breakdown",{}).get("keyword_match",{}).get("missing",[])
+            matched = data.get("matched_skills", [])
+            missing = data.get("missing_skills", [])
             for s in matched + missing:
                 if s: counter[s.lower()] += 1
         except Exception:
@@ -91,15 +91,15 @@ async def skills_gap(limit: int = 15, user=Depends(get_current_user), db: AsyncS
     from models.models import Application, Job
     import json
     jobs = (await db.execute(
-        select(Job.ats_breakdown)
+        select(Job.match_details)
         .join(Application, Job.id == Application.job_id)
-        .where(Application.user_id == user.id, Job.ats_breakdown.isnot(None))
+        .where(Application.user_id == user.id, Job.match_details.isnot(None))
     )).all()
     counter: Counter = Counter()
     for (raw,) in jobs:
         try:
             data    = raw if isinstance(raw, dict) else json.loads(raw)
-            missing = data.get("breakdown",{}).get("keyword_match",{}).get("missing",[])
+            missing = data.get("missing_skills", [])
             for s in missing:
                 if s: counter[s.lower()] += 1
         except Exception:

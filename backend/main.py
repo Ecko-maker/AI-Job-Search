@@ -27,8 +27,16 @@ async def lifespan(app: FastAPI):
     logger.info(f"   Gemini configured: {bool(settings.GEMINI_API_KEY)}")
     logger.info(f"   Claude configured: {bool(settings.ANTHROPIC_API_KEY)}")
 
-    await init_db()
-    logger.info("✅ Database ready")
+    try:
+        await init_db()
+        logger.info("✅ Database ready")
+    except Exception as e:
+        # In production a missing database is fatal. Elsewhere, start anyway
+        # so the DB-free features and /docs work; /health reports "degraded"
+        # and DB-backed routes fail per request until the DB is reachable.
+        if settings.is_production:
+            raise
+        logger.warning(f"⚠️  Database unavailable ({type(e).__name__}: {e}) — starting without it")
 
     yield
 
@@ -59,41 +67,9 @@ app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
 # ── Routers ───────────────────────────────────────────────────
-from routers.auth import router as auth_router
-app.include_router(auth_router, prefix=f"{settings.API_PREFIX}/auth", tags=["Auth"])
-
-from routers.resume import router as resume_router
-app.include_router(resume_router, prefix=f"{settings.API_PREFIX}/resume", tags=["Resume"])
-
-from routers.jobs import router as jobs_router
-app.include_router(jobs_router, prefix=f"{settings.API_PREFIX}/jobs", tags=["Jobs"])
-
-from routers.interview import router as interview_router
-app.include_router(interview_router, prefix=f"{settings.API_PREFIX}/interview", tags=["Interview"])
-
-from routers.research import router as research_router
-app.include_router(research_router, prefix=f"{settings.API_PREFIX}/research", tags=["Research"])
-
-from routers.tracker import router as tracker_router
-app.include_router(tracker_router, prefix=f"{settings.API_PREFIX}/tracker", tags=["Tracker"])
-
-from routers.analytics import router as analytics_router
-app.include_router(analytics_router, prefix=f"{settings.API_PREFIX}/analytics", tags=["Analytics"])
-
-from routers.linkedin import router as linkedin_router
-app.include_router(linkedin_router, prefix=f"{settings.API_PREFIX}/linkedin", tags=["LinkedIn"])
-
-from routers.salary import router as salary_router
-app.include_router(salary_router, prefix=f"{settings.API_PREFIX}/salary", tags=["Salary"])
-
-from routers.cold_email import router as cold_email_router
-app.include_router(cold_email_router, prefix=f"{settings.API_PREFIX}/cold-email", tags=["Cold Email"])
-
-from routers.alerts import router as alerts_router
-app.include_router(alerts_router, prefix=f"{settings.API_PREFIX}/alerts", tags=["Alerts"])
-
-from routers.referrals import router as referrals_router
-app.include_router(referrals_router, prefix=f"{settings.API_PREFIX}/referrals", tags=["Referrals"])
+# Core routers always; experimental ones only with ENABLE_EXPERIMENTAL=true.
+from features import include_routers
+include_routers(app, settings.ENABLE_EXPERIMENTAL)
 
 
 # ── Health endpoints ──────────────────────────────────────────
@@ -139,6 +115,7 @@ async def config_status():
         "github_oauth": bool(settings.GITHUB_CLIENT_ID),
         "email":   bool(settings.RESEND_API_KEY),
         "adzuna":  bool(settings.ADZUNA_APP_ID),
+        "experimental": settings.ENABLE_EXPERIMENTAL,
     }
 
 

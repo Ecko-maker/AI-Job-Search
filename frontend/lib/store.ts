@@ -69,9 +69,9 @@ export const useResumeStore = create<ResumeState>()((set) => ({
 // ── Jobs Store ────────────────────────────────────────────────
 interface JobsState {
   searchResults: Job[];
-  searchMeta:    { total: number; qualifying: number } | null;
+  searchMeta:    { total: number; scored: number } | null;
   isSearching:   boolean;
-  setResults:    (jobs: Job[], meta: { total: number; qualifying: number }) => void;
+  setResults:    (jobs: Job[], meta: { total: number; scored: number }) => void;
   setSearching:  (v: boolean) => void;
   clearResults:  () => void;
 }

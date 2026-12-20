@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     template: "%s | Job Search Assistant",
   },
   description:
-    "AI-powered job search: résumé intelligence, ATS-filtered job matching, interview prep, company research, salary negotiation, and more.",
-  keywords: ["job search", "resume", "ATS", "interview prep", "career", "AI"],
+    "AI-powered job search: résumé intelligence, job matching with a reason for every score, interview prep, company research, salary negotiation, and more.",
+  keywords: ["job search", "resume", "job matching", "interview prep", "career", "AI"],
   openGraph: {
     type:        "website",
     locale:      "en_US",

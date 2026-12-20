@@ -2,7 +2,7 @@
 from __future__ import annotations
 import uuid
 from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from database import Base
@@ -17,8 +17,6 @@ class Resume(Base):
     file_url        = Column(String(512), nullable=True)    # Supabase storage URL
     raw_text        = Column(Text, nullable=True)
     parsed_json     = Column(Text, nullable=True)           # JSON string
-    ats_score       = Column(Float, nullable=True)
-    ats_breakdown   = Column(Text, nullable=True)           # JSON string
     rewritten_text  = Column(Text, nullable=True)
     is_active       = Column(Boolean, default=True)
     created_at      = Column(DateTime, server_default=func.now())
@@ -62,8 +60,8 @@ class Job(Base):
     description     = Column(Text, nullable=True)
     apply_url       = Column(String(1024), nullable=False)
     posted_at       = Column(DateTime, nullable=True)
-    ats_score       = Column(Float, nullable=True)
-    ats_breakdown   = Column(Text, nullable=True)
+    match_score     = Column(Float, nullable=True)          # 0-100 from LLM rerank; NULL if not reranked
+    match_details   = Column(JSONB, nullable=True)          # MatchResult: reason, similarity, skills, method
     fetched_at      = Column(DateTime, server_default=func.now())
 
     applications    = relationship("Application", back_populates="job")
