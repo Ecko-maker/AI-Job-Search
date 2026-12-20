@@ -7,7 +7,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, update, func
+from sqlalchemy import select
 
 from database import get_db
 from middleware.auth import get_current_user
@@ -101,7 +101,7 @@ async def update_status(
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    from models.models import Application, ApplicationStatus
+    from models.models import Application
     if req.status not in VALID_STATUSES:
         raise HTTPException(status_code=400, detail=f"Invalid status. Choose: {VALID_STATUSES}")
 
@@ -207,8 +207,8 @@ async def get_analytics(
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    from models.models import Application, Job
-    from collections import Counter, defaultdict
+    from models.models import Application
+    from collections import Counter
 
     result = await db.execute(
         select(Application).where(Application.user_id == user.id)

@@ -2,7 +2,6 @@
 from __future__ import annotations
 import enum
 import uuid
-from datetime import datetime
 
 from sqlalchemy import Boolean, Column, DateTime, Enum, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID

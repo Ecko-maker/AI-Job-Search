@@ -53,7 +53,7 @@ async def _get_active_resume(user, resume_id, db):
 
 
 async def _save_job(job_dict: dict, user, db) -> str:
-    from models.models import Job, JobSource
+    from models.models import Job
     existing = await db.execute(
         select(Job).where(Job.user_id == user.id, Job.apply_url == job_dict.get("apply_url",""))
     )

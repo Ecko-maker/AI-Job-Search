@@ -1,8 +1,6 @@
 # backend/routers/resume.py
 from __future__ import annotations
-import json
 import uuid
-from typing import Optional
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel
@@ -13,7 +11,7 @@ from config import settings
 from database import get_db
 from middleware.auth import get_current_user
 from middleware.rate_limit import check_and_increment, OpCategory
-from services.resume_parser import process_resume, extract_text
+from services.resume_parser import process_resume
 from services.ai.router import get_ai_client, get_tier_info
 from tailoring.pipeline import TailoringError, tailor_resume_async
 from features import require_experimental
@@ -66,7 +64,6 @@ async def upload_resume(
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    from models.models import Resume
 
     if not file.filename:
         raise HTTPException(status_code=400, detail="No filename provided.")
@@ -85,7 +82,7 @@ async def upload_resume(
     try:
         result = await process_resume(file_bytes, file.filename, user)
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
     # Deactivate previous active resumes
     from models.models import Resume as ResumeModel

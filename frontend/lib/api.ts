@@ -276,13 +276,16 @@ export const interviewApi = {
   mockEvaluate: (question: string, candidate_answer: string, resume_id?: string) =>
     axiosInstance.post("/interview/mock-evaluate", { question, candidate_answer, resume_id }),
 
+  askQuestions: (job_description: string, job_title?: string, company_name?: string, interview_round?: number) =>
+    axiosInstance.post("/interview/ask-questions", { job_description, job_title, company_name, interview_round }),
+
   thankYouLetter: (data: {
     interviewer_name: string;
     interviewer_title: string;
     company: string;
     role: string;
-    topics: string;
-    liked: string;
+    topics_discussed: string;
+    what_you_liked: string;
     strongest_point: string;
     resume_id?: string;
   }) => axiosInstance.post("/interview/thank-you", data),

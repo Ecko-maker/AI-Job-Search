@@ -63,7 +63,7 @@ export default function InterviewPage() {
       const emoji = CAT_EMOJI[cat] || "❓";
       return (
         <div key={cat}>
-          <h3 className="font-bold mt-5 mb-3" style={{ color }}>{emoji} {cat.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase())}</h3>
+          <h3 className="font-bold mt-5 mb-3" style={{ color }}>{emoji} {cat.replace(/_/g," ").replace(/\b\w/g,(c:string)=>c.toUpperCase())}</h3>
           {items.map((q:any, i:number) => (
             <div key={i} className="bg-white border border-slate-200 rounded-xl p-4 mb-3">
               <div className="flex justify-between items-start gap-3">

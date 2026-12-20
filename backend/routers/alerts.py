@@ -2,12 +2,11 @@
 from __future__ import annotations
 import uuid
 from datetime import datetime
-from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, EmailStr
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, update
+from sqlalchemy import select
 
 from database import get_db
 from middleware.auth import get_current_user
@@ -199,7 +198,7 @@ async def run_alert_now(
                 "subject": f"🚀 {len(qualifying)} job matches for '{alert.keywords}'",
                 "html":    html_body,
             })
-        except Exception as e:
+        except Exception:
             pass  # Don't fail the request if email fails
 
     # Update last_run_at

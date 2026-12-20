@@ -27,6 +27,19 @@ async def lifespan(app: FastAPI):
     logger.info(f"   Gemini configured: {bool(settings.GEMINI_API_KEY)}")
     logger.info(f"   Claude configured: {bool(settings.ANTHROPIC_API_KEY)}")
 
+    if settings.is_using_default_secret_key:
+        if settings.is_production:
+            raise RuntimeError(
+                "SECRET_KEY is still the default dev value. Refusing to start in "
+                "production — set a real SECRET_KEY (32+ random characters) in "
+                "your environment before deploying."
+            )
+        logger.warning(
+            "⚠️  SECRET_KEY is the default dev value — every JWT this app issues "
+            "can be forged. Fine for local development, but set a real SECRET_KEY "
+            "before deploying to production."
+        )
+
     try:
         await init_db()
         logger.info("✅ Database ready")

@@ -38,7 +38,7 @@ class GeminiClient:
     async def call(self, prompt: str, max_tokens: int = 4096) -> str:
         """Async call — returns full response as string."""
         import asyncio
-        loop = asyncio.get_event_loop()
+        loop = asyncio.get_running_loop()
         response = await loop.run_in_executor(
             None,
             lambda: self._model().generate_content(
@@ -54,7 +54,7 @@ class GeminiClient:
     async def stream(self, prompt: str, max_tokens: int = 4096) -> AsyncGenerator[str, None]:
         """Async generator — yields chunks for streaming responses."""
         import asyncio
-        loop = asyncio.get_event_loop()
+        loop = asyncio.get_running_loop()
 
         def _sync_stream():
             return self._model().generate_content(
